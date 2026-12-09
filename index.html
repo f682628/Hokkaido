@@ -1,33 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
- <link rel="apple-touch-icon" href="icon.png">
+   <link rel="apple-touch-icon" href="icon.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>北海道冬日旅誌｜12/14–12/18 淺薰衣草手冊</title>
+  <title>2026 北海道 5 日行前＆行程手冊</title>
   <style>
     :root {
-      --bg-lavender: #F6F3FC;
-      --bg-lavender-soft: #EDE7FA;
-      --card-bg: #FFFFFF;
-      --primary: #8B6CE0;
-      --primary-dark: #6849BF;
-      --primary-light: #F2EEFC;
-      --accent-lilac: #C7B5F5;
-      --text-main: #2D2640;
-      --text-sub: #675E82;
-      --text-muted: #938AA8;
-      --border: #E5DDF7;
-      --badge-bg: #EFEAFF;
-      --warn-bg: #FFF6E9;
-      --warn-border: #F5C98B;
-      --warn-text: #8A5314;
-      --success-bg: #EEF8F2;
-      --success-text: #256D46;
-      --shadow: 0 6px 20px rgba(104, 73, 191, 0.08);
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --bg-page: #F7F4FC;
+      --bg-card: #FFFFFF;
+      --lav-50: #F3EEFA;
+      --lav-100: #E6DDF7;
+      --lav-200: #D1C1F0;
+      --lav-400: #9E82D9;
+      --lav-600: #7353BA;
+      --lav-800: #4A3280;
+      --text-main: #2E263D;
+      --text-sub: #655A7A;
+      --text-muted: #8E83A3;
+      --border-soft: #E9E2F5;
+      --shadow-card: 0 4px 14px rgba(115, 83, 186, 0.07);
+      --accent-pink: #D96B98;
+      --accent-mint: #3B9B7E;
+      --accent-amber: #C97A2B;
     }
 
     * {
@@ -38,771 +33,1423 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
-      background: linear-gradient(180deg, #EFE9FC 0%, var(--bg-lavender) 260px, var(--bg-lavender) 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang TC", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.55;
-      padding-bottom: 88px;
+      padding-bottom: 92px;
     }
 
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 14px 14px 24px;
+    /* 頂部標題列 */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #8B6CD1 0%, #A98CE6 100%);
+      color: #FFFFFF;
+      padding: 14px 16px 12px;
+      box-shadow: 0 3px 12px rgba(115, 83, 186, 0.18);
     }
 
-    /* 頂部薰衣草手冊標題卡 */
-    .hero-card {
-      background: linear-gradient(135deg, #9D7FEA 0%, #7C5CD6 100%);
-      color: #fff;
-      border-radius: var(--radius-lg);
-      padding: 18px 18px 16px;
-      box-shadow: 0 10px 24px rgba(124, 92, 214, 0.24);
-      margin-bottom: 12px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::after {
-      content: "✦";
-      position: absolute;
-      right: 14px;
-      top: 10px;
-      font-size: 44px;
-      opacity: 0.16;
-      pointer-events: none;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(6px);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .hero-title {
-      margin: 0 0 4px;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    .hero-sub {
-      margin: 0;
-      font-size: 13px;
-      opacity: 0.92;
-    }
-
-    /* 快速連結與重要備忘摺疊條 */
-    .quick-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-
-    .quick-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip-btn {
-      flex: 0 0 auto;
-      background: var(--card-bg);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 2px 8px rgba(104, 73, 191, 0.05);
-    }
-
-    /* 日期切換分頁 */
-    .day-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      background: var(--bg-lavender-soft);
-      padding: 5px;
-      border-radius: var(--radius-md);
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .day-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-sub);
-      border-radius: var(--radius-sm);
-      padding: 7px 4px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      transition: all 0.2s ease;
-    }
-
-    .day-tab span.wk {
-      font-size: 10px;
-      font-weight: 500;
-      opacity: 0.85;
-    }
-
-    .day-tab.active {
-      background: var(--card-bg);
-      color: var(--primary-dark);
-      box-shadow: 0 3px 10px rgba(104, 73, 191, 0.14);
-    }
-
-    /* 當日總覽卡片 */
-    .day-summary {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .day-summary-top {
+    .app-header-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
+      align-items: center;
     }
 
-    .day-heading {
-      margin: 0;
+    .app-title {
       font-size: 17px;
       font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .route-pill {
-      background: var(--badge-bg);
-      color: var(--primary-dark);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .day-note {
+      letter-spacing: 0.4px;
       margin: 0;
-      font-size: 13px;
-      color: var(--text-sub);
+    }
+
+    .app-badge {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 3px;
+    }
+
+    /* 主內容區 */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* 區塊標題 */
-    .section-title {
+    .group-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--lav-800);
+      margin: 18px 2px 10px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin: 16px 2px 10px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary-dark);
+      gap: 6px;
     }
 
-    .section-title small {
-      font-weight: 500;
-      color: var(--text-muted);
-      font-size: 11px;
+    .group-title:first-child {
+      margin-top: 2px;
+    }
+
+    .group-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 15px;
+      background: var(--lav-600);
+      border-radius: 2px;
+    }
+
+    /* 卡片樣式 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card.highlight {
+      background: linear-gradient(180deg, #FBF9FF 0%, #F3EEFA 100%);
+      border-color: var(--lav-200);
+    }
+
+    .card.warn {
+      background: #FFF9F5;
+      border-color: #F3D5C0;
     }
 
     /* 時間軸項目卡片 */
-    .timeline-item {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 14px rgba(104, 73, 191, 0.05);
+    .time-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--lav-400);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow-card);
     }
 
-    .time-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
+    .time-card.alt-option {
+      border-left-color: var(--lav-600);
+      background: #FCFAFF;
     }
 
     .time-badge {
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
+      display: inline-block;
+      font-size: 13px;
       font-weight: 700;
+      color: var(--lav-800);
+      background: var(--lav-100);
       padding: 2px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.2px;
-    }
-
-    .time-badge.sub {
-      background: var(--accent-lilac);
-      color: #2D2640;
-    }
-
-    .category-tag {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--primary-dark);
-      background: var(--primary-light);
-      padding: 2px 8px;
       border-radius: 6px;
+      margin-bottom: 5px;
     }
 
-    .item-title {
-      margin: 0 0 5px;
+    .time-place {
       font-size: 15px;
       font-weight: 700;
       color: var(--text-main);
-    }
-
-    .item-desc {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-sub);
-    }
-
-    .item-desc ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
-    }
-
-    .item-desc li {
       margin-bottom: 4px;
     }
 
-    /* 提醒與預約區塊 */
-    .callout {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
+    .time-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
     }
 
-    .callout.warn {
-      background: var(--warn-bg);
-      border-left: 3px solid var(--warn-border);
-      color: var(--warn-text);
+    .time-desc ul {
+      margin: 5px 0 0;
+      padding-left: 18px;
     }
 
-    .callout.info {
-      background: var(--primary-light);
-      border-left: 3px solid var(--primary);
-      color: var(--text-main);
+    .time-desc li {
+      margin-bottom: 4px;
     }
 
-    .callout.ok {
-      background: var(--success-bg);
-      border-left: 3px solid #3B9A68;
-      color: var(--success-text);
-    }
-
-    /* 店鋪逐項拆解清單 */
+    /* 商店獨立卡片 */
     .shop-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 8px;
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .check-box {
-      margin-top: 2px;
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary-dark);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .shop-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .shop-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 3px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 10px 13px;
+      margin-bottom: 7px;
+      box-shadow: 0 2px 8px rgba(115, 83, 186, 0.05);
     }
 
     .shop-name {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-main);
     }
 
+    .shop-note {
+      font-size: 12px;
+      color: var(--lav-600);
+      margin-top: 2px;
+    }
+
     .shop-hours {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--primary-dark);
-      background: var(--badge-bg);
-      padding: 2px 7px;
+      color: var(--lav-800);
+      background: var(--lav-50);
+      border: 1px solid var(--lav-100);
+      padding: 3px 8px;
       border-radius: 6px;
+      white-space: nowrap;
+      margin-left: 8px;
     }
 
-    .shop-items {
-      margin: 0;
+    /* 連結按鈕 */
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      margin-right: 6px;
+      padding: 6px 11px;
+      background: var(--lav-50);
+      color: var(--lav-800);
+      border: 1px solid var(--lav-200);
+      border-radius: 8px;
       font-size: 12.5px;
-      color: var(--text-sub);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
     }
 
-    .shop-card.done .shop-name,
-    .shop-card.done .shop-items {
-      text-decoration: line-through;
-      opacity: 0.55;
+    .link-btn:active {
+      background: var(--lav-100);
     }
 
-    /* 底部固定導覽列 */
-    .bottom-nav {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
+    /* 勾選清單 */
+    .check-item {
       display: flex;
-      justify-content: space-around;
-      padding: 8px 10px 12px;
-      z-index: 20;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--lav-600);
+      flex-shrink: 0;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-text {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    /* 標籤與重點文字 */
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--lav-100);
+      color: var(--lav-800);
+      margin-right: 4px;
+    }
+
+    .tag.pink {
+      background: #FCE8F0;
+      color: #A83866;
+    }
+
+    .tag.mint {
+      background: #E4F5EF;
+      color: #246E57;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      font-size: 13.5px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--text-sub);
+      padding-right: 10px;
+    }
+
+    .info-val {
+      font-weight: 700;
+      color: var(--lav-800);
+      text-align: right;
+    }
+
+    /* 底部固定滑動選單列 */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--lav-200);
+      box-shadow: 0 -4px 16px rgba(74, 50, 128, 0.08);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 4px;
+    }
+
+    .bottom-nav::-webkit-scrollbar {
+      display: none;
     }
 
     .nav-btn {
-      border: none;
-      background: transparent;
+      flex: 0 0 auto;
+      min-width: 64px;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: var(--lav-50);
       color: var(--text-sub);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      cursor: pointer;
-      padding: 4px 10px;
-      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 15px;
+      line-height: 1.1;
     }
 
     .nav-btn.active {
-      color: var(--primary-dark);
-      background: var(--primary-light);
+      background: var(--lav-600);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(115, 83, 186, 0.3);
     }
 
-    .hidden {
-      display: none;
+    .small-note {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 4px;
     }
 
-    a.inline-link {
-      color: var(--primary-dark);
-      font-weight: 600;
-      text-decoration: underline;
+    ul.clean-list {
+      margin: 6px 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 5px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- 頂部主視覺 -->
-    <header class="hero-card">
-      <div class="hero-tag">✦ 2026/12/14–12/18 北海道獨旅</div>
-      <h1 class="hero-title">札幌・小樽・二世谷 薰衣草行程手冊</h1>
-      <p class="hero-sub">住宿：Hotel Plus Hostel SAPPORO（狸小路5丁目）</p>
-    </header>
 
-    <!-- 實用外部連結列 -->
-    <div class="quick-bar">
-      <a class="chip-btn" href="https://mt-moiwa.jp/status/?iframe=true" target="_blank" rel="noopener">🚡 藻岩山營運</a>
-      <a class="chip-btn" href="https://en.grand-hirafu.jp/snow/status/" target="_blank" rel="noopener">❄️ 比羅夫纜車</a>
-      <a class="chip-btn" href="https://kta.evoke.jp/?m=bus&lang=ja" target="_blank" rel="noopener">🚌 二世谷巴士定位</a>
-      <a class="chip-btn" href="https://miniapp.line.me/matoca?keyword=%E3%83%88%E3%83%AA%E3%83%88%E3%83%B3" target="_blank" rel="noopener">🍣 Toriton 候位</a>
-      <a class="chip-btn" href="https://www.vjw.digital.go.jp/main/#/vjwpti006" target="_blank" rel="noopener">🛂 VJW</a>
+  <header class="app-header">
+    <div class="app-header-top">
+      <h1 class="app-title">北海道 5 日行前＆行程表</h1>
+      <span class="app-badge">12/14 – 12/18</span>
     </div>
+    <div class="section-subtitle" id="headerSubtitle">12/14 (一) 出發日・札幌市區＆狸小路</div>
+  </header>
 
-    <!-- 5 日切換分頁（預設顯示 12/15） -->
-    <nav class="day-tabs" aria-label="行程日期">
-      <button class="day-tab" data-day="12/14" onclick="selectDay('12/14')">12/14<span class="wk">(一)</span></button>
-      <button class="day-tab active" data-day="12/15" onclick="selectDay('12/15')">12/15<span class="wk">(二)</span></button>
-      <button class="day-tab" data-day="12/16" onclick="selectDay('12/16')">12/16<span class="wk">(三)</span></button>
-      <button class="day-tab" data-day="12/17" onclick="selectDay('12/17')">12/17<span class="wk">(四)</span></button>
-      <button class="day-tab" data-day="12/18" onclick="selectDay('12/18')">12/18<span class="wk">(五)</span></button>
-    </nav>
+  <main class="container">
 
-    <!-- 行程主內容容器 -->
-    <main id="itinerary-view"></main>
-  </div>
+    <!-- ==================== 12/14 (一) ==================== -->
+    <section id="tab-d1" class="tab-panel active" data-subtitle="12/14 (一) 出發日・札幌市區＆狸小路">
+      <div class="group-title">出發與航班交通</div>
 
-  <!-- 底部快速跳轉列 -->
-  <div class="bottom-nav">
-    <button class="nav-btn active" id="nav-12/15" onclick="selectDay('12/15')">📅<span>12/15 小樽/藻岩</span></button>
-    <button class="nav-btn" id="nav-12/16" onclick="selectDay('12/16')">🏔️<span>12/16 二世谷</span></button>
-    <button class="nav-btn" id="nav-12/17" onclick="selectDay('12/17')">🛍️<span>12/17 札幌市區</span></button>
-  </div>
+      <div class="time-card">
+        <span class="time-badge">02:30</span>
+        <div class="time-place">家裡出發</div>
+        <div class="time-desc">交通：計程車</div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">03:10</span>
+        <div class="time-place">臺南轉運站 公園側站牌</div>
+        <div class="time-desc">
+          搭乘 111 接駁車（已訂 QRcode / KLOOK）
+          <div><a class="link-btn" href="https://www.taiwantrip.com.tw/Frontend/Bustime/bus/R0118" target="_blank">🔗 台灣好行 111 路線時刻表</a></div>
+        </div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">05:00</span>
+        <div class="time-place">到達高雄小港機場</div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">05:15</span>
+        <div class="time-place">機場櫃檯報到</div>
+        <div class="time-desc">一般報到櫃檯於起飛前 2.5 小時開始受理，起飛前 45 分鐘截止。</div>
+      </div>
+
+      <div class="time-card highlight">
+        <span class="time-badge">08:15</span>
+        <div class="time-place">高雄小港機場 起飛</div>
+        <div class="time-desc">搭乘台灣虎航 IT260（08:15 起飛）</div>
+      </div>
+
+      <div class="time-card highlight">
+        <span class="time-badge">12:55</span>
+        <div class="time-place">抵達新千歲機場</div>
+        <div class="time-desc">搭乘台灣虎航 IT260（12:55 抵達新千歲機場）</div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">抵達後</span>
+        <div class="time-place">逛國內線</div>
+        <div class="time-desc">＊去國內線搭交通車比較有位置</div>
+      </div>
+
+      <div class="group-title">新千歲機場 → 札幌市區交通選項</div>
+
+      <div class="card">
+        <div class="time-place">選項 A：搭 JR 快速 Airport（首選推薦）</div>
+        <div class="time-desc">
+          不強制劃位，但「推薦加購 u-seat 指定席」：
+          <ul>
+            <li><strong>自由席（1,230 日圓）</strong>：直接刷 Suica / ICOCA 上車，大行李放車廂兩端置物架或座位前。12 月中旬下午易客滿，可能需扶行李站 37 分鐘。</li>
+            <li><strong>4 號車廂 u-seat 指定席（車站加價 1,000 日圓 / 線上免取票 800 日圓）</strong>：座位寬敞保證有位，前後有專屬大型行李架。</li>
+            <li><strong>去程買票建議</strong>：入境走到 B1 車站後，直接看現場售票機有沒有下一班 u-seat 空位，有就買、沒有就刷卡搭自由席（新千歲是起站，提前 5～10 分鐘排隊易有位）。</li>
+            <li><strong>回程買票提醒</strong>：札幌站是中途站易客滿，前一天在札幌站指定席售票機或 JR 東日本網路訂票系統（えきねっと）先劃好 u-seat 最輕鬆。</li>
+            <li><strong>機場往札幌末班車</strong>：23:21 新千歲機場搭「快速機場 195 特別快速手稻」→ 23:54 到札幌車站 3 號月台。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="time-place">選項 B：搭機場連絡巴士（直達不用搬行李）</div>
+        <div class="time-desc">
+          <ul>
+            <li>上車點：新千歲空港（JAL）（バス）（新千歳空港線・下り）→ 下車點：南 3 條薄野。</li>
+            <li>車程約 1 小時，＊到站按鈴 ＊下車付費。</li>
+            <li>路線標示：「空港連絡バス」/「新千歳空港連絡バス」，方向顯示「札幌都心ホテル回り」「札幌都心」「すすきの」「札幌駅前」。</li>
+            <li>提醒：北海道機場巴士類似市區公車，客滿需等下一班且冬季易誤點，行李多仍最推薦搭 JR。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="group-title">下午＆晚上行程</div>
+
+      <div class="time-card">
+        <span class="time-badge">15:00～00:00 入住</span>
+        <div class="time-place">HOTEL PLUS HOSTEL SAPPORO</div>
+        <div class="time-desc">辦理入住、放行李（地址：北海道札幌市中央区南3条西5丁目32 狸小路5丁目）</div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">16:00</span>
+        <div class="time-place">札幌工廠（Sapporo Factory）</div>
+        <div class="time-desc">營業時間 10:00–20:00｜音樂燈光秀：16:00 起每小時整點開始，每次約 5 分鐘。</div>
+      </div>
+
+      <div class="group-title">狸小路周邊商店（獨立條列）</div>
+      <div class="shop-card"><div class="shop-name">吉卜力（橡子共和國）</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">無印良品 MUJI</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">慕尼黑聖誕市集</div><span class="shop-hours">11:00–21:00</span></div>
+      <div class="shop-card"><div class="shop-name">Loft</div><span class="shop-hours">10:00–21:00</span></div>
+      <div class="shop-card"><div class="shop-name">糰子店</div><span class="shop-hours">10:00–21:00</span></div>
+      <div class="shop-card"><div class="shop-name">業務超市</div><span class="shop-hours">09:00–22:00</span></div>
+      <div class="shop-card"><div class="shop-name">My Basket</div><span class="shop-hours">07:00–23:00</span></div>
+      <div class="shop-card"><div class="shop-name">唐吉訶德</div><span class="shop-hours">24 小時</span></div>
+
+      <div class="time-card warn">
+        <span class="time-badge">睡前</span>
+        <div class="time-place">決定隔天（12/15）要不要去小樽 / 藻岩山</div>
+      </div>
+    </section>
+
+    <!-- ==================== 12/15 (二) ==================== -->
+    <section id="tab-d2" class="tab-panel" data-subtitle="12/15 (二) 小樽・白色戀人公園・藻岩山夜景">
+      <div class="group-title">上午：前往小樽（刷 Suica 免買票）</div>
+
+      <div class="time-card">
+        <span class="time-badge">07:43</span>
+        <div class="time-place">飯店出發</div>
+        <div class="time-desc">步行 7 分鐘到大通站 2 號月台</div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">07:50</span>
+        <div class="time-place">大通站 2 號月台出發</div>
+        <div class="time-desc">搭地下鐵「南北線 普通」往麻生方向 → 到札幌車站</div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">07:59</span>
+        <div class="time-place">札幌車站 3 號月台出發</div>
+        <div class="time-desc">
+          搭「JR 函館本線 普通」往小樽
+          <ul>
+            <li><strong>看海座位秘訣</strong>：去程（札幌 → 小樽）請選行進方向的<strong>「右側」</strong>座位（面向車頭右手邊）；回程請選<strong>「左側」</strong>座位。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card highlight">
+        <span class="time-badge">08:47</span>
+        <div class="time-place">到達小樽（停留 2.5 小時）</div>
+      </div>
+
+      <div class="group-title">小樽散步與開店時間表</div>
+      <div class="shop-card"><div><div class="shop-name">小樽郵局</div><div class="shop-note">購買小樽運河限定明信片</div></div><span class="shop-hours">09:00 開門</span></div>
+      <div class="shop-card"><div class="shop-name">史努比茶屋（SNOOPY 茶屋）</div><span class="shop-hours">09:30 開門</span></div>
+      <div class="shop-card"><div class="shop-name">いか太郎本舗（魷魚）</div><span class="shop-hours">10:00 開門</span></div>
+      <div class="shop-card"><div class="shop-name">北菓樓（夢不思議泡芙）</div><span class="shop-hours">10:00 開門</span></div>
+      <div class="shop-card"><div class="shop-name">六花亭</div><span class="shop-hours">10:00 開門</span></div>
+      <div class="shop-card"><div class="shop-name">ROYCE'</div><span class="shop-hours">10:00 開門</span></div>
+      <div class="shop-card"><div class="shop-name">小樽蒸汽鐘報時</div><span class="shop-hours">每個整點</span></div>
+
+      <div class="group-title">中午：南小樽出發 → 白色戀人公園（3 班次選項）</div>
+
+      <div class="card">
+        <div class="time-place">搭車方式（南小樽站上車免走回頭路）</div>
+        <div class="time-desc">搭 JR「快速 Airport」自由席（4 號車指定席以外車廂皆可），轉公車前往白色戀人公園。</div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">班次 1️⃣｜11:03 出發 → 11:50 抵達</span>
+        <div class="time-place">11:03 南小樽站出發 → 11:50 到白色戀人公園</div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">班次 2️⃣｜11:20 出發 → 12:17 抵達</span>
+        <div class="time-place">11:20 南小樽站出發 → 12:17 到白色戀人公園</div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">班次 3️⃣｜11:56 出發 → 12:38 抵達</span>
+        <div class="time-place">11:56 南小樽站出發 → 12:38 到白色戀人公園</div>
+      </div>
+
+      <div class="card">
+        <div class="time-place">白色戀人公園遊玩重點（停留 1.5 小時）</div>
+        <div class="time-desc">
+          <ul>
+            <li>園區分為免費區（戶外庭園、伴手禮商店、餐飲休息區等）。</li>
+            <li><strong>不用買門票</strong>就可以製作個人專屬圖案鐵盒。</li>
+            <li>注意：園區<strong>不能退稅</strong>，若不是買園區限定商品，建議留到新千歲機場再買。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="group-title">下午＆晚上：前往藻岩山看日落與夜景（2 班次選項）</div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">班次 1️⃣｜13:37 出發 → 14:23 抵達</span>
+        <div class="time-place">13:37 白色戀人公園出發 → 14:23 到藻岩山</div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">班次 2️⃣｜14:40 出發 → 15:23 抵達</span>
+        <div class="time-place">14:40 白色戀人公園出發 → 15:23 到藻岩山</div>
+      </div>
+
+      <div class="card highlight">
+        <div class="time-place">藻岩山纜車＆取票資訊（16:00 日落）</div>
+        <div class="time-desc">
+          <ul>
+            <li><strong>餐廳贈票可隨時入場！</strong></li>
+            <li>領票地點：藻岩山纜車山麓站 4 樓售票處交付。官方建議於預約時間前約 30 分鐘前往領取（請務必於計畫搭乘纜車出發前 15 分鐘，至 4 樓櫃檯出示 QR Code 兌換紙本乘車券）。</li>
+          </ul>
+          <a class="link-btn" href="https://mt-moiwa.jp/status/?iframe=true" target="_blank">🔗 藻岩山纜車運作情況</a>
+          <a class="link-btn" href="https://www.youtube.com/@mt.moiwa.official/live" target="_blank">🔗 藻岩山展望台 LIVE 直播</a>
+        </div>
+      </div>
+
+      <div class="time-card highlight">
+        <span class="time-badge">17:00</span>
+        <div class="time-place">藻岩山 THE JEWELS 晚餐（已預約）</div>
+        <div class="time-desc">
+          確認號碼：<strong>2YYQ3G</strong>｜座位類別：<strong>無邊景觀桌</strong>
+        </div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">19:00</span>
+        <div class="time-place">欣賞夜景（下山預估半小時）</div>
+        <div class="time-desc">
+          冬季營業時間（12 月～3 月）：
+          <ul>
+            <li><strong>藻岩山索道（基地台 – 半山腰站）</strong>：11:00 – 22:00（末班上行 21:30）</li>
+            <li><strong>小型登山纜車（半山腰站 – 山頂站）</strong>：11:10 – 21:50（末班上行 21:40）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">20:00</span>
+        <div class="time-place">下山返回市區（狸小路）</div>
+        <div class="time-desc">
+          <ul>
+            <li>山麓站門口有<strong>免費接駁巴士</strong>（每小時 10 / 25 / 40 / 55 分發車，約 15 分鐘一班，車程 2 分鐘），可接駁至札幌市電「ロープウェイ入口」站（纜車入口站）。</li>
+            <li>轉搭「札幌市電 普通外環線」約 28 分鐘（10 站）→ 抵達 <strong>Tanuki koji Station（狸小路，車站 ID：SC24）</strong>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="group-title">晚上逛狸小路商店（獨立條列）</div>
+      <div class="shop-card"><div class="shop-name">吉卜力（橡子共和國）</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">無印良品 MUJI</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">慕尼黑聖誕市集</div><span class="shop-hours">11:00–21:00</span></div>
+      <div class="shop-card"><div class="shop-name">Loft</div><span class="shop-hours">10:00–21:00</span></div>
+      <div class="shop-card"><div class="shop-name">糰子店</div><span class="shop-hours">10:00–21:00</span></div>
+      <div class="shop-card"><div class="shop-name">業務超市</div><span class="shop-hours">09:00–22:00</span></div>
+      <div class="shop-card"><div class="shop-name">My Basket</div><span class="shop-hours">07:00–23:00</span></div>
+      <div class="shop-card"><div class="shop-name">唐吉訶德</div><span class="shop-hours">24 小時</span></div>
+
+      <div class="time-card warn">
+        <span class="time-badge">睡前</span>
+        <div class="time-place">決定隔天（12/16）要不要去二世谷</div>
+        <div class="time-desc">視天氣與能見度決定是否前往二世谷。</div>
+      </div>
+    </section>
+
+    <!-- ==================== 12/16 (三) ==================== -->
+    <section id="tab-d3" class="tab-panel" data-subtitle="12/16 (三) 二世谷格蘭比羅夫・夜宵拉麵">
+      <div class="group-title">‼️ 購票重要提醒</div>
+      <div class="card warn">
+        <div class="time-place">當天在札幌車站買紙本票（札幌 ↔ 俱知安 來回基本乘車券）</div>
+        <div class="time-desc">
+          <ul>
+            <li>出發前直接到札幌站、新千歲機場站或小樽站的<strong>綠色窗口</strong>或<strong>指定席售票機</strong>刷卡購買到「倶知安」的紙本乘車券（當日皆可搭乘、不劃位）。</li>
+            <li><strong>強烈建議先買好回程票</strong>：俱知安站綠色窗口約 18:00～19:00 打烊且冬季常大排長龍，在札幌或小樽出發時就順便把「俱知安 → 札幌」的回程紙本車票一起刷卡買好！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="group-title">早上出發路線（2 種地鐵轉乘選擇）</div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">路線 A｜06:34 薄野站出發 → 06:53 到 JR 札幌站</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>06:34</strong> 飯店出發，步行 343m 到薄野站（2 號口）</li>
+            <li><strong>06:41</strong> 到達薄野站</li>
+            <li><strong>06:44</strong> 薄野站出發（2 號月台，札幌市營南北線 開往麻生，建議車廂前段上車）</li>
+            <li><strong>06:48</strong> 到達地鐵札幌站（2 號口向後轉，步行 344m 約 5 分鐘至西大街南口）</li>
+            <li><strong>06:53</strong> 到達 JR 札幌站</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">路線 B｜06:35 大通站出發 → 06:53 到 JR 札幌站</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>06:35</strong> 飯店出發，步行 441m 到大通站（10 號口）</li>
+            <li><strong>06:43</strong> 到達大通站</li>
+            <li><strong>06:46</strong> 大通站出發（2 號月台，札幌市營南北線 開往麻生，建議車廂前段上車）</li>
+            <li><strong>06:48</strong> 到達地鐵札幌站（2 號口向後轉，步行 344m 約 5 分鐘至西大街南口）</li>
+            <li><strong>06:53</strong> 到達 JR 札幌站</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="group-title">去程火車與 Niseko Bus 轉乘</div>
+
+      <div class="time-card">
+        <span class="time-badge">07:14 出發 → 08:01 到達小樽</span>
+        <div class="time-place">札幌車站 4 號月台 → 小樽站</div>
+        <div class="time-desc">搭「JR 函館本線（小樽-旭川）」開往小樽（47 分鐘 / 14 站 / 車站 ID：01）。抵達小樽後直接換月台不出站（需先買好俱知安車票）。</div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">小樽→俱知安 班次 1️⃣｜08:06 出發 → 09:23 到達</span>
+        <div class="time-place">08:06 小樽出發 → 09:23 到達俱知安</div>
+        <div class="time-desc">搭「JR 函館本線（長萬部-小樽）」開往俱知安（1 小時 17 分 / 8 站 / 車站 ID：S15），依循往俱知安／長萬部方向指標。</div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">小樽→俱知安 班次 2️⃣｜09:36 出發 → 10:52 到達</span>
+        <div class="time-place">09:36 小樽出發 → 10:52 到達俱知安</div>
+        <div class="time-desc">搭「JR 函館本線（長萬部-小樽）」開往俱知安（1 小時 17 分 / 8 站）。</div>
+      </div>
+
+      <div class="card">
+        <div class="time-place">Niseko Bus（俱知安站前 → Hilton / Hirafu Area）</div>
+        <div class="time-desc">
+          Niseko Bus 俱知安線已支援 <strong>Visa / Mastercard / JCB 等信用卡感應上下車</strong>。
+          <div><a class="link-btn" href="https://www.town.kutchan.hokkaido.jp/file/contents/254/78829/Local_bus_guide2026summeren.pdf" target="_blank">🔗 俱知安 Local Bus 時刻表 PDF</a></div>
+        </div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">巴士班次 1️⃣｜09:55 出發 → 10:19 到達</span>
+        <div class="time-place">09:55 倶知安站前 → 10:19 到達 ひらふ十字街（Hirafu 十字街）</div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">巴士班次 2️⃣｜11:30 出發 → 11:54 到達</span>
+        <div class="time-place">11:30 倶知安站前 → 11:54 到達 ひらふ十字街（Hirafu 十字街）</div>
+      </div>
+
+      <div class="group-title">二世谷（新雪谷格蘭比羅夫）景點與餐廳</div>
+
+      <div class="card highlight">
+        <div class="time-place">新雪谷格蘭比羅夫滑雪場（Grand HIRAFU）</div>
+        <div class="time-desc">
+          <ul>
+            <li><strong>純觀光來回票</strong>：Ace Gondola 櫃檯當日購買，成人 <strong>4,600 日圓</strong>（專供不滑雪遊客）。</li>
+            <li><strong>觀光箱型纜車（Sightseeing Gondola）</strong>：直上半山腰看雪道與羊蹄山。</li>
+            <li><strong>12/14～18 營運時間</strong>：08:30 – 18:45（最後下山 19:00），傍晚可看夜滑點燈！</li>
+          </ul>
+          <a class="link-btn" href="https://en.grand-hirafu.jp/livecam/" target="_blank">🔗 二世谷滑雪場即時直播</a>
+          <a class="link-btn" href="https://en.grand-hirafu.jp/snow/status/" target="_blank">🔗 二世谷纜車運行狀態</a>
+        </div>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div class="shop-name">NEST813 山頂站觀景餐廳</div>
+          <div class="shop-note">海拔 813m 全景落地窗，暖氣房看滑雪與羊蹄山</div>
+        </div>
+        <span class="shop-hours">09:00–16:00</span>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div class="shop-name">AFURI 阿夫利拉麵（二世谷店）</div>
+        </div>
+        <span class="shop-hours">09:00–22:30</span>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div class="shop-name">% ARABICA Niseko hirafu188</div>
+        </div>
+        <span class="shop-hours">08:30–16:00</span>
+      </div>
+
+      <div class="group-title">回程公車（Hirafu Welcome Center → 倶知安駅，9 班次獨立條列）</div>
+      <div class="card">
+        <div class="time-desc">
+          上車地點：Hirafu Welcome Center（往 Kutchan Down Town 方向）
+          <div><a class="link-btn" href="https://kta.evoke.jp/?m=bus&lang=ja" target="_blank">🔗 二世谷巴士即時定位系統</a></div>
+        </div>
+      </div>
+
+      <div class="time-card"><span class="time-badge">公車 1️⃣</span><div class="time-place">10:20 出發 → 10:50 到達倶知安駅</div><div class="time-desc">可接 11:46 火車</div></div>
+      <div class="time-card"><span class="time-badge">公車 2️⃣</span><div class="time-place">11:30 出發 → 12:00 到達倶知安駅</div><div class="time-desc">可接 12:55 火車</div></div>
+      <div class="time-card"><span class="time-badge">公車 3️⃣</span><div class="time-place">12:55 出發 → 13:25 到達倶知安駅</div><div class="time-desc">可接 14:09 火車</div></div>
+      <div class="time-card"><span class="time-badge">公車 4️⃣</span><div class="time-place">15:00 出發 → 15:30 到達倶知安駅</div><div class="time-desc">可接 16:21 火車</div></div>
+      <div class="time-card"><span class="time-badge">公車 5️⃣</span><div class="time-place">17:00 出發 → 17:40 到達倶知安駅</div><div class="time-desc">可接 17:44 火車（僅 4 分鐘轉乘請留意）</div></div>
+      <div class="time-card"><span class="time-badge">公車 6️⃣ (NS)</span><div class="time-place">17:30 出發 → 18:02 到達倶知安駅</div><div class="time-desc">可接 18:32 火車</div></div>
+      <div class="time-card"><span class="time-badge">公車 7️⃣ (KNB 免費)</span><div class="time-place">17:45 出發 → 18:25 到達倶知安駅</div></div>
+      <div class="time-card"><span class="time-badge">公車 8️⃣ (KNB 免費)</span><div class="time-place">18:30 出發 → 19:10 到達倶知安駅</div><div class="time-desc">可接 19:28 火車</div></div>
+      <div class="time-card"><span class="time-badge">公車 9️⃣ (KNB 免費)</span><div class="time-place">20:15 出發 → 20:55 到達倶知安駅</div></div>
+
+      <div class="group-title">回程火車（倶知安駅 → 小樽轉乘 → 札幌，5 組班次獨立條列）</div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">火車組合 1️⃣｜14:09 俱知安 → 16:08 札幌</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>14:09</strong> 俱知安出發 → <strong>15:26</strong> 到小樽（JR 函館本線 往小樽）</li>
+            <li><strong>15:33</strong> 小樽出發 → <strong>16:08</strong> 到札幌（快速 Airport 136 往新千歲機場）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">火車組合 2️⃣｜16:21 俱知安 → 18:35 札幌</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>16:21</strong> 俱知安出發 → <strong>17:36</strong> 到小樽（JR 函館本線 往小樽）</li>
+            <li><strong>18:00</strong> 小樽出發 → <strong>18:35</strong> 到札幌（快速 Airport 160 往新千歲機場）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">火車組合 3️⃣｜17:44 俱知安 → 19:58 札幌</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>17:44</strong> 俱知安出發 → <strong>19:02</strong> 到小樽（JR 函館本線 往小樽）</li>
+            <li><strong>19:07</strong> 小樽出發 → <strong>19:58</strong> 到札幌（函館本線普通 往江別）</li>
+            <li><em>備選轉乘：19:27 小樽出發 → 20:01 到札幌（Airport 174 號 往新千歲機場）</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">火車組合 4️⃣｜18:32 俱知安 → 20:41 札幌</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>18:32</strong> 俱知安出發 → <strong>19:49</strong> 到小樽（JR 函館本線 往小樽）</li>
+            <li><strong>19:56</strong> 小樽出發 → <strong>20:41</strong> 到札幌（函館本線普通 往新千歲機場）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">火車組合 5️⃣｜19:28 俱知安 → 21:44 札幌</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>19:28</strong> 俱知安出發 → <strong>20:44</strong> 到小樽（JR 函館本線 往小樽）</li>
+            <li><strong>20:57</strong> 小樽出發 → <strong>21:44</strong> 到札幌（JR 函館本線 往江別）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="group-title">晚上回札幌晚餐＆商店名單（獨立條列）</div>
+
+      <div class="time-card">
+        <span class="time-badge">20:30 → 21:00</span>
+        <div class="time-place">札幌車站前往一幻總本店</div>
+      </div>
+
+      <div class="shop-card"><div class="shop-name">一幻拉麵 總本店</div><span class="shop-hours">11:00–03:00</span></div>
+      <div class="shop-card"><div class="shop-name">信玄拉麵</div><span class="shop-hours">11:00–01:00</span></div>
+      <div class="shop-card"><div class="shop-name">根室花丸 / Toriton 迴轉壽司</div><span class="shop-hours">依各分店</span></div>
+      <div class="shop-card"><div class="shop-name">利久牛舌</div><span class="shop-hours">依各分店</span></div>
+      <div class="shop-card"><div class="shop-name">磯丸水產</div><span class="shop-hours">無休</span></div>
+      <div class="shop-card"><div class="shop-name">串鳥</div><span class="shop-hours">16:30–23:30</span></div>
+      <div class="shop-card"><div class="shop-name">鳥貴族</div><span class="shop-hours">17:00–00:00</span></div>
+
+      <div class="group-title">狸小路商店營業時間備忘</div>
+      <div class="shop-card"><div class="shop-name">吉卜力（橡子共和國）</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">無印良品 MUJI</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">慕尼黑聖誕市集</div><span class="shop-hours">11:00–21:00</span></div>
+      <div class="shop-card"><div class="shop-name">Loft</div><span class="shop-hours">10:00–21:00</span></div>
+      <div class="shop-card"><div class="shop-name">糰子店</div><span class="shop-hours">10:00–21:00</span></div>
+      <div class="shop-card"><div class="shop-name">業務超市</div><span class="shop-hours">09:00–22:00</span></div>
+      <div class="shop-card"><div class="shop-name">My Basket</div><span class="shop-hours">07:00–23:00</span></div>
+      <div class="shop-card"><div class="shop-name">唐吉訶德</div><span class="shop-hours">24 小時</span></div>
+
+      <div class="time-card warn">
+        <span class="time-badge">睡前</span>
+        <div class="time-place">確認週五到機場的交通沒問題</div>
+      </div>
+    </section>
+
+    <!-- ==================== 12/17 (四) ==================== -->
+    <section id="tab-d4" class="tab-panel" data-subtitle="12/17 (四) 場外市場・北海道大學・札幌車站購物">
+      <div class="group-title">上午景點與早餐</div>
+
+      <div class="time-card">
+        <span class="time-badge">07:34 / 08:37</span>
+        <div class="time-place">札幌市中央批發市場（場外市場）</div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">09:25 / 10:20</span>
+        <div class="time-place">前往北海道大學</div>
+      </div>
+
+      <div class="card warn">
+        <div class="time-place">村上海膽（未預約）</div>
+        <div class="time-desc">
+          注意：未預約（若預約取消費超貴，現場排隊即可）。
+          <div><a class="link-btn" href="https://tabelog.com/hokkaido/A0101/A010102/1025846/dtlmenu/" target="_blank">🔗 村上海膽 Tabelog 菜單</a></div>
+        </div>
+      </div>
+
+      <div class="group-title">市區景點與伴手禮店（獨立條列）</div>
+
+      <div class="shop-card"><div class="shop-name">北海道廳舊本廳舍（道廳）</div><span class="shop-hours">市區景點</span></div>
+      <div class="shop-card"><div><div class="shop-name">北菓樓 札幌本館</div><div class="shop-note">注意：週二公休</div></div><span class="shop-hours">10:00–18:00</span></div>
+      <div class="shop-card"><div class="shop-name">六花亭 札幌本店</div><span class="shop-hours">10:00–17:30</span></div>
+      <div class="shop-card"><div><div class="shop-name">UNIQLO 札幌東急百貨店</div><div class="shop-note">可順便至 B1 兌換富邦 J 卡伴手禮</div></div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">札幌中央郵局</div><span class="shop-hours">07:00–21:00</span></div>
+
+      <div class="group-title">札幌車站內逛街＆抽號碼牌（獨立條列）</div>
+      <div class="card highlight">
+        <div class="time-desc"><strong>行動順序提醒</strong>：抵達札幌車站後，先去<strong>根室花丸壽司抽號碼牌</strong>，再去逛 <strong>SHIRO</strong> 與各品牌店！</div>
+      </div>
+
+      <div class="shop-card"><div><div class="shop-name">SHIRO 札幌車站店</div><div class="shop-note">詢問處憑護照領滿 ¥2,000 折 ¥100 券 × 10 張</div></div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div><div class="shop-name">根室花丸迴轉壽司</div><div class="shop-note">記得先抽號碼牌！</div></div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">SNOOPY TOWN Shop</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">Disney Store</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">Pokémon Center（寶可夢中心）</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">3COINS</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">NATURAL KITCHEN &amp;</div><span class="shop-hours">10:00–20:00</span></div>
+      <div class="shop-card"><div class="shop-name">星巴克 Starbucks</div><span class="shop-hours">07:00–23:00</span></div>
+
+      <div class="group-title">晚餐候選名單（獨立條列）</div>
+      <div class="shop-card"><div class="shop-name">一幻拉麵 總本店</div><span class="shop-hours">11:00–03:00</span></div>
+      <div class="shop-card"><div class="shop-name">信玄拉麵</div><span class="shop-hours">11:00–01:00</span></div>
+      <div class="shop-card"><div class="shop-name">根室花丸 / Toriton 迴轉壽司</div><span class="shop-hours">依各分店</span></div>
+      <div class="shop-card"><div class="shop-name">磯丸水產</div><span class="shop-hours">無休</span></div>
+      <div class="shop-card"><div class="shop-name">串鳥</div><span class="shop-hours">16:30–23:30</span></div>
+      <div class="shop-card"><div class="shop-name">鳥貴族</div><span class="shop-hours">17:00–00:00</span></div>
+
+      <div class="time-card warn">
+        <span class="time-badge">睡前</span>
+        <div class="time-place">確認隔天到機場的交通沒問題</div>
+        <div class="time-desc">備註・札幌到機場末班車：22:25 札幌車站 6 號月台搭「千歲線普通」往新千歲機場 → 23:12 到達。</div>
+      </div>
+    </section>
+
+    <!-- ==================== 12/18 (五) ==================== -->
+    <section id="tab-d5" class="tab-panel" data-subtitle="12/18 (五) 返台日・新千歲機場＆高雄回台南">
+      <div class="group-title">上午前往新千歲機場（2 種交通選擇）</div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">選項 A（JR 電車）｜06:47 出發 → 07:47 抵達機場</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>06:47</strong> 飯店出發</li>
+            <li><strong>06:54</strong> 大通站 2 號月台搭「南北線 普通」往麻生 → 到札幌站</li>
+            <li><strong>07:07</strong> 札幌車站 6 號月台搭「快速 Airport 22」往新千歲機場</li>
+            <li><strong>07:47</strong> 抵達新千歲機場</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">選項 B（機場交通車）｜2 個班次</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>班次 1️⃣</strong>：06:29 新千歲機場交通車出發 → 07:42 抵達機場</li>
+            <li><strong>班次 2️⃣</strong>：06:38 新千歲機場交通車出發 → 07:47 抵達機場</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="group-title">新千歲機場出境與航班</div>
+
+      <div class="time-card">
+        <span class="time-badge">07:47</span>
+        <div class="time-place">抵達機場 逛國內線商店街</div>
+      </div>
+
+      <div class="time-card warn">
+        <span class="time-badge">10:30</span>
+        <div class="time-place">機場退稅機台（務必在託運行李之前！）</div>
+        <div class="time-desc">至國際線 3 樓海關自助終端機刷護照，或連機場海關 Wi-Fi 用 Visit Japan Web 完成線上查核。</div>
+      </div>
+
+      <div class="time-card">
+        <span class="time-badge">11:00</span>
+        <div class="time-place">機場櫃檯報到＆逛免稅店</div>
+        <div class="time-desc">託運完行李後，可持 JCB 實體晶緻卡＋登機證去國內線 3 樓 Super Lounge 貴賓室看飛機起降（記得預留時間回國際線安檢）。</div>
+      </div>
+
+      <div class="time-card highlight">
+        <span class="time-badge">13:55 起飛 → 18:05 抵達</span>
+        <div class="time-place">搭乘台灣虎航 IT261（新千歲 → 高雄小港）</div>
+        <div class="time-desc">備註：新千歲最晚起飛極限約 19:30，超過需等到過宵禁 02:30 之後。</div>
+      </div>
+
+      <div class="group-title">高雄小港機場 → 回台南 4 種接駁方案（獨立條列）</div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">方案 1️⃣｜21:23 出發 → 22:59 到開元（最後一班捷運＋公車到家）</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>21:23</strong> 高雄國際機場站 搭捷運紅線往岡山車站</li>
+            <li><strong>21:49</strong> 到左營站</li>
+            <li><strong>22:00</strong> 新左營 搭「區間 3282」往新營</li>
+            <li><strong>22:40</strong> 到台南車站</li>
+            <li><strong>22:48</strong> 香格里拉飯店 搭「公車 70 左」往永華市政中心（府前路）</li>
+            <li><strong>22:59</strong> 到達開元</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">方案 2️⃣｜22:30 出發 → 23:51 到台南車站（最後一班捷運＋火車）</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>22:30</strong> 高雄國際機場站 搭捷運紅線往岡山</li>
+            <li><strong>23:12</strong> 到橋頭火車站</li>
+            <li><strong>23:20</strong> 橋頭車站 搭「區間車 3294」往臺南</li>
+            <li><strong>23:51</strong> 到達台南車站</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">方案 3️⃣｜00:00 發車 → 01:20 到香格里拉（最後一班 111 接駁車）</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>00:00</strong> 111 接駁車發車</li>
+            <li><strong>01:20</strong> 到達台南香格里拉</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="time-card alt-option">
+        <span class="time-badge">方案 4️⃣｜隔日清晨 06:19 出發 → 07:39 到開元</span>
+        <div class="time-desc">
+          <ul>
+            <li><strong>06:19</strong> 高雄國際機場站 搭捷運紅線往岡山車站</li>
+            <li><strong>06:35</strong> 到高雄車站</li>
+            <li><strong>06:50</strong> 高雄車站 搭「自強 110」往七堵</li>
+            <li><strong>07:19</strong> 到台南車站</li>
+            <li><strong>07:28</strong> 香格里拉飯店 搭「公車 70 左」往永華市政中心（府前路）</li>
+            <li><strong>07:39</strong> 到達開元</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 機酒資訊 ==================== -->
+    <section id="tab-flight" class="tab-panel" data-subtitle="機票航班・住宿資訊">
+      <div class="group-title">台灣虎航 計畫機票</div>
+      <div class="card highlight">
+        <div class="info-row"><span class="info-label">方案名稱</span><span class="info-val">虎航 高雄-新千歲 12/14 5日</span></div>
+        <div class="info-row"><span class="info-label">票價金額</span><span class="info-val">$10,800</span></div>
+        <div class="info-row"><span class="info-label">去程航班</span><span class="info-val">IT260 高雄-新千歲 08:15 / 12:55</span></div>
+        <div class="info-row"><span class="info-label">回程航班</span><span class="info-val">IT261 新千歲-高雄 13:55 / 18:05</span></div>
+        <div class="info-row"><span class="info-label">行李與機上</span><span class="info-val">含餐！含稅｜20kg 托運 + 10kg 手提</span></div>
+        <div class="small-note" style="margin-top:8px;">＊一般報到櫃檯於起飛前 2.5 小時開始受理，並於起飛前 45 分鐘截止。</div>
+      </div>
+
+      <div class="group-title">札幌住宿資訊</div>
+      <div class="card">
+        <div class="time-place">HOTEL PLUS HOSTEL SAPPORO</div>
+        <div class="info-row"><span class="info-label">入住時間</span><span class="info-val">12/14 15:00～00:00</span></div>
+        <div class="info-row"><span class="info-label">聯絡電話</span><span class="info-val">+81 11-596-8755</span></div>
+        <div class="small-note" style="margin-top:6px;">
+          <strong>地址：</strong>北海道, 札幌, 5-32 Tanukikoji 5-chome arcade, Chuo-ku Minami 3-jo Nishi, 日本
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 保險與班機取消 ==================== -->
+    <section id="tab-ins" class="tab-panel" data-subtitle="中國信託產險明細・虎航班機取消應對">
+      <div class="group-title">中國信託產物旅行平安保險承保內容</div>
+      <div class="card">
+        <div class="small-note" style="margin-bottom:6px;">身故保險金受益人：法定繼承人（單位：新臺幣 / 元）</div>
+        <div class="info-row"><span class="info-label">TA00 身故及失能保險金</span><span class="info-val">2,000,000</span></div>
+        <div class="info-row"><span class="info-label">TA01 傷害醫療保險給付附加條款</span><span class="info-val">200,000</span></div>
+        <div class="info-row"><span class="info-label">TA18 重大燒燙傷給付附加條款</span><span class="info-val">300,000</span></div>
+        <div class="info-row"><span class="info-label">TR48 海外突發疾病健康保險（含法定傳染病）(甲型)</span><span class="info-val">100,000</span></div>
+        <div class="info-row"><span class="info-label">TRC7 旅程取消保險（實支實付）</span><span class="info-val">40,000 / 限額</span></div>
+        <div class="info-row"><span class="info-label">TRC8 班機延誤保險（定額-累進式）<br><span style="color:#C94A4A;font-size:11.5px;">＊每滿4小時給付6,000元，上限12,000元</span></span><span class="info-val">6,000 / 定額</span></div>
+        <div class="info-row"><span class="info-label">TRC9 旅程更改保險（實支實付）</span><span class="info-val">40,000 / 限額</span></div>
+        <div class="info-row"><span class="info-label">TRD0 行李延誤保險（定額給付）</span><span class="info-val">6,000 / 定額</span></div>
+        <div class="info-row"><span class="info-label">TRD1 行李損失保險（定額給付）</span><span class="info-val">6,000 / 定額</span></div>
+        <div class="info-row"><span class="info-label">TRD2 旅行文件損失保險（定額給付）</span><span class="info-val">3,000 / 定額</span></div>
+        <div class="info-row"><span class="info-label">TRD3 旅行責任保險</span><span class="info-val">1,000,000 / 限額</span></div>
+        <div class="info-row"><span class="info-label">TRD4 劫機慰問金附加條款</span><span class="info-val">100,000 / 定額</span></div>
+        <div class="info-row"><span class="info-label">TRD5 食物中毒慰問金附加條款</span><span class="info-val">3,000 / 定額</span></div>
+        <div class="info-row"><span class="info-label">TRD6 緊急救援費用附加條款</span><span class="info-val">300,000 / 限額</span></div>
+        <div class="info-row"><span class="info-label">TRD7 現金竊盜損失慰問金附加條款</span><span class="info-val">3,000 / 定額</span></div>
+        <div class="info-row"><span class="info-label">TRD8 旅行期間居家竊盜補償金附加條款</span><span class="info-val">60,000 / 限額</span></div>
+        <div class="info-row"><span class="info-label">TRD9 信用卡盜用補償金附加條款</span><span class="info-val">60,000 / 限額</span></div>
+        <div class="info-row"><span class="info-label">TRE0 班機改降慰問金附加條款</span><span class="info-val">3,000 / 定額</span></div>
+        <div class="info-row"><span class="info-label">9999 傷害保險恐怖主義行為保險限額給付</span><span class="info-val">依條款限額</span></div>
+      </div>
+
+      <div class="group-title">虎航取消班機標準處理流程</div>
+      <div class="card warn">
+        <div class="time-place">1. 向台灣本土旅行社申請標準流程</div>
+        <ul class="clean-list">
+          <li><strong>第一時間聯絡旅行社業務或線上客服</strong>：因透過旅行社代訂，無法直接用虎航官網「航班異動自助平台」變更或退款，須由旅行社後台向虎航提交。</li>
+          <li><strong>提供資料與話術</strong>：直接提供「旅行社訂單編號、台灣虎航 6 碼訂位代號（PNR）、護照英文姓名」，並明確告知：<em>「因台灣虎航主動取消航班，我要依航空公司非自願性異動公告申請『免費改期』或『全額退費』。」</em></li>
+          <li><strong>保留虎航官方通知佐證</strong>：將虎航官網航班動態截圖或旅行社轉發的「航班取消通知」存檔，避免客服誤按成「旅客自願退改」。</li>
+          <li><strong>抓緊作業時間</strong>：建議收到取消通知當下或隔天內就提出申請，以免錯過黃金改位時機。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="time-place">2. 手續費法規把關與理賠證明</div>
+        <ul class="clean-list">
+          <li><strong>不可抗力（天災／暴風雪）取消</strong>：依交通部觀光署 2026 年最新函文規範，只要航空公司免收改退手續費，旅行社不得向消費者收取非自願性退改票手續費（違者最高罰 5 萬元）。</li>
+          <li><strong>退刷方式與時間</strong>：款項原路刷退回信用卡，因需經「虎航退旅行社 → 旅行社退信用卡」，約需 <strong>4～8 週</strong>，完成後記得索取「退票受理編號或確認信」。</li>
+          <li><strong>索取取消／退改證明</strong>：若因此導致青旅（Hotel Plus Hostel SAPPORO）產生無法退還的取消費，可向保險公司申請「旅程取消」理賠，需備妥航空公司開立的航班取消證明與旅行社退票證明。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== 重要資訊 ==================== -->
+    <section id="tab-links" class="tab-panel" data-subtitle="入境・交通・候位・申報常用連結">
+      <div class="group-title">常用官方連結一覽</div>
+
+      <div class="card">
+        <div class="time-place">Visit Japan Web（入境＆海關申報）</div>
+        <a class="link-btn" href="https://www.vjw.digital.go.jp/main/#/vjwpti006" target="_blank">🔗 開啟 Visit Japan Web</a>
+      </div>
+
+      <div class="card">
+        <div class="time-place">新千歲機場交通狀況</div>
+        <a class="link-btn" href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/" target="_blank">🔗 新千歲機場官網交通資訊</a>
+      </div>
+
+      <div class="card">
+        <div class="time-place">JCB 晶緻卡白金秘書聯絡資訊</div>
+        <a class="link-btn" href="https://www.tw.jcb/zh-tw/consumers/platinum/concierge-desk/index.html" target="_blank">🔗 JCB 晶緻秘書網頁</a>
+      </div>
+
+      <div class="card">
+        <div class="time-place">Toriton 迴轉壽司（トリトン）候位數查詢</div>
+        <a class="link-btn" href="https://miniapp.line.me/matoca?keyword=%E3%83%88%E3%83%AA%E3%83%88%E3%83%B3" target="_blank">🔗 LINE 線上查詢候位組數</a>
+      </div>
+
+      <div class="card">
+        <div class="time-place">食米攜帶超過 6kg 線上申報</div>
+        <div class="small-note">自用免稅限額 1kg；若超過 6kg 須向經濟部國際貿易署線上申請「輸入許可證」。</div>
+        <a class="link-btn" href="https://cfgate.trade.gov.tw/boft_pw/do/Default" target="_blank">🔗 國際貿易署線上申辦系統</a>
+      </div>
+    </section>
+
+    <!-- ==================== 刷卡方案 ==================== -->
+    <section id="tab-card" class="tab-panel" data-subtitle="日本刷卡回饋配置・富邦 J 卡伴手禮兌換">
+      <div class="group-title">主力信用卡回饋配置</div>
+
+      <div class="card highlight">
+        <div class="time-place">玉山 熊本熊卡（8.5% 回饋）</div>
+        <div class="time-desc">
+          指定日本商店 8.5% 回饋，上限 8,333 元台幣（約 40,000 日圓）｜<strong>已用 Suica 儲值 3,000</strong>
+          <ul class="clean-list">
+            <li><strong>家電</strong>：BicCamera、Yodobashi</li>
+            <li><strong>藥妝</strong>：松本清、唐吉訶德、大國藥妝</li>
+            <li><strong>生活雜貨</strong>：無印良品</li>
+            <li><strong>購物商城</strong>：日本 MITSUI、LaLaport 購物園區</li>
+            <li><strong>服飾品牌</strong>：UNIQLO、GU、Montbell、Alpen</li>
+            <li><strong>交通 IC 卡儲值</strong>：SUICA、PASMO、ICOCA</li>
+            <li><strong>鐵路購票</strong>：JR 鐵路公司</li>
+            <li><strong>餐飲</strong>：勝烈亭、敘敘苑、牛角、力丸燒肉、六歌仙燒肉、DOUTOR Coffee、Fuglen、鳥貴族、一蘭拉麵</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="time-place">富邦 Costco 聯名卡（5% 回饋）</div>
+        <div class="time-desc">限<strong>實體商店</strong>消費，上限 15,000 元。</div>
+      </div>
+
+      <div class="card">
+        <div class="time-place">星展 eco 永續極簡卡（5% 回饋）</div>
+        <div class="time-desc">限<strong>實體卡片或 Apple Pay</strong> 消費，上限 15,000 元。</div>
+      </div>
+
+      <div class="card">
+        <div class="time-place">台新 @GoGo 卡（3.3% 回饋）</div>
+        <div class="time-desc"><strong>實體及線上</strong>消費皆適用。</div>
+      </div>
+
+      <div class="group-title">富邦 J 卡兌換日本伴手禮活動</div>
+      <div class="card warn">
+        <div class="time-place">消費滿 10,000 日圓免費兌換</div>
+        <div class="time-desc">
+          <ul>
+            <li>‼️ 須於兌換當日（含）<strong>前一週內</strong>累積消費滿 10,000 日圓。</li>
+            <li>✅ <strong>兌換地點</strong>：北海道東急百貨札幌店 B1「スーベニアプラザ（紀念品專賣店）」，出示 LINE 畫面兌換。</li>
+          </ul>
+          <a class="link-btn" href="https://efin.taipeifubon.com.tw/bank_bcs/m/userCouponContentPage?referenceId=c1283acb-4913-4975-ad39-2dd9de982661&couponno=45853810" target="_blank">🔗 開啟富邦 J 卡 LINE 兌換券</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 行李清單 ==================== -->
+    <section id="tab-pack" class="tab-panel" data-subtitle="可點擊打勾・託運與手提液體規定">
+      <div class="group-title">行李配置（熊本熊箱＋後背包＋IKEA 拉鏈袋）</div>
+      <div id="pack-list-main">
+        <label class="check-item checked"><input type="checkbox" checked data-key="p1"><span class="check-text">護照</span></label>
+        <label class="check-item checked"><input type="checkbox" checked data-key="p2"><span class="check-text">簽證（免簽）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p3"><span class="check-text">機票</span></label>
+        <label class="check-item checked"><input type="checkbox" checked data-key="p4"><span class="check-text">外幣</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p5"><span class="check-text">行李箱（登機 / 託運）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p6"><span class="check-text">後背包？</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p7"><span class="check-text">lativ 深藍色厚羽絨</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p8"><span class="check-text">迪卡儂登山鞋＋冰爪</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p9"><span class="check-text">洗面乳、牙膏牙刷</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p10"><span class="check-text">筆</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p11"><span class="check-text">標籤貼（註記護照退稅頁面）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p12"><span class="check-text">登山扣</span></label>
+        <label class="check-item checked"><input type="checkbox" checked data-key="p13"><span class="check-text">裝日幣的袋子</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p14"><span class="check-text">購物袋</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p15"><span class="check-text">鞋子？</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p16"><span class="check-text">擋風帽子 / 外套</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p17"><span class="check-text">口罩</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p18"><span class="check-text">酒精噴霧</span></label>
+        <label class="check-item checked"><input type="checkbox" checked data-key="p19"><span class="check-text">手機背繩</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p20"><span class="check-text">自備購物提袋 / 保冷袋</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p21"><span class="check-text">手機</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p22"><span class="check-text">行動電源</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p23"><span class="check-text">傘</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p24"><span class="check-text">雨衣</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p25"><span class="check-text">水瓶（當地礦泉水？）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p26"><span class="check-text">壓縮袋</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p27"><span class="check-text">環保提袋</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p28"><span class="check-text">衛生紙</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p29"><span class="check-text">眼鏡布</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p30"><span class="check-text">乳液</span></label>
+        <label class="check-item"><input type="checkbox" data-key="p31"><span class="check-text">行李秤</span></label>
+      </div>
+
+      <div class="group-title">隨身手提行李（必備檢查）</div>
+      <div>
+        <label class="check-item"><input type="checkbox" data-key="c1"><span class="check-text">護照（必備）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c2"><span class="check-text">手機（已存好 Visit Japan Web QR Code 截圖、虎航電子機票/登機證、飯店訂單、旅遊不便險保單截圖，避免機場網路卡頓）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c3"><span class="check-text">行動電源（嚴禁託運，必須隨身帶上飛機，機身需有清楚容量標示，通常在 100Wh / 約 27,000mAh 以下）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c4"><span class="check-text">錢包（台幣、日圓現金、玉山熊本熊卡、JCB 卡）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c5"><span class="check-text">一枝原子筆（填寫表格或備用最保險）</span></label>
+      </div>
+
+      <div class="group-title">液體與託運規定</div>
+      <div class="card">
+        <div class="time-place">手提液狀、膠狀及噴霧物品規定</div>
+        <ul class="clean-list">
+          <li>須裝在每個容量不超過 <strong>100 毫升（或 100 公克）</strong>的容器中。</li>
+          <li>所有容器須裝在 1 個不超過 <strong>1 公升（20×20 公分）</strong>大小且可重複密封之透明塑膠夾鍊袋內（每人限帶 1 袋）。</li>
+          <li>安檢時須將塑膠袋與隨身行李分開出示進行個別 X 光檢查。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="time-place">託運行李規定（20kg 計重不計件）</div>
+        <ul class="clean-list">
+          <li>電子機票當天自行櫃檯報到即可。</li>
+          <li><strong>液體類託運準則</strong>：單罐不能超過 <strong>500 毫升</strong>，所有液體總和不能超過 <strong>2,000 毫升</strong>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== 購物清單 ==================== -->
+    <section id="tab-shop" class="tab-panel" data-subtitle="美食零食・藥妝・精品香氛採買清單">
+      <div class="group-title">美食與伴手禮（米限 1kg 內）</div>
+      <div>
+        <label class="check-item"><input type="checkbox" data-key="s1"><span class="check-text">六花亭：草莓巧克力、紅豆抹茶馬卡龍、冰淇淋葡萄乾餅乾</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s2"><span class="check-text">LeTAO：雙層起士蛋糕</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s3"><span class="check-text">morimoto 盛本：藍寶石餅乾</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s4"><span class="check-text">HORI：玉米巧克力</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s5"><span class="check-text">柳月：巴斯克、三方六年輪蛋糕</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s6"><span class="check-text">Snow White Cheese：巴斯克（容易膩）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s7"><span class="check-text">北菓樓：夢不思議泡芙</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s8"><span class="check-text">小樽 POPURA FARM：哈密瓜冰淇淋</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s9"><span class="check-text">7-11：葡萄乾奶酥餅乾 / 生巧克力冰淇淋 / 果昔 / 冷凍巧克力草莓 / 馬卡龍冰淇淋</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s10"><span class="check-text">超商：Ohayo 布蕾冰淇淋 / 炸雞 / 糰子</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s11"><span class="check-text">青森青天の霹靂米（1kg 內）</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s12"><span class="check-text">AFURI 阿夫利柚子拉麵</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s13"><span class="check-text">調味鹽</span></label>
+        <label class="check-item"><input type="checkbox" data-key="s14"><span class="check-text">鹽昆布</span></label>
+      </div>
+
+      <div class="group-title">藥妝採買</div>
+      <div>
+        <label class="check-item"><input type="checkbox" data-key="m1"><span class="check-text">DHC 維他命 B 群</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m2"><span class="check-text">UHA 味覺糖 鐵＆葉酸軟糖</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m3"><span class="check-text">資生堂 北海道限定藍色護唇膏</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m4"><span class="check-text">Crystal 消臭石</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m5"><span class="check-text">FUJIKO 乾洗髮</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m6"><span class="check-text">ELIXIR BALANCING OYASUMI MASK 凝凍水油平衡睡眠面膜</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m7"><span class="check-text">KISSME 睫毛生長液</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m8"><span class="check-text">札幌藥妝限定動物圖案提袋（HOKKAIDO HAPPY LIFESTYLE）</span></label>
+      </div>
+
+      <div class="group-title">品牌店＆精品攻略</div>
+
+      <div class="card">
+        <label class="check-item" style="border:none;padding:0;margin:0 0 6px;"><input type="checkbox" data-key="b1"><span class="check-text"><strong>SHIRO 香氛</strong></span></label>
+        <div class="time-desc">詢問處拿護照申請滿 ¥2,000 抵扣 ¥100 的 10 張抵扣券。</div>
+      </div>
+
+      <div class="card">
+        <label class="check-item" style="border:none;padding:0;margin:0 0 6px;"><input type="checkbox" data-key="b2"><span class="check-text"><strong>星巴克 北海道限定杯</strong></span></label>
+        <div class="time-desc">
+          購買保溫杯店員會給小白單，可兌換內用 ¥1,100（外帶 ¥1,080）免費飲料（馬克杯可能沒有）。
+          <div style="background:var(--lav-50);padding:8px 10px;border-radius:8px;margin-top:6px;font-size:12.5px;">
+            <strong>🇯🇵 網友推薦必喝客製點單（焦糖焙茶拿鐵）：</strong><br>
+            I T ホウジ＆クラシック（冰大杯經典焙茶拿鐵）<br>
+            ・ムースフォーム（ツイカ）（加奶蓋）<br>
+            ・キャラメルソース（加焦糖醬）<br>
+            ・ライト シロップ（少糖漿）<br>
+            ・ライト アイス（少冰）
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="check-item" style="border:none;padding:0;margin:0 0 6px;"><input type="checkbox" data-key="b3"><span class="check-text"><strong>無印良品 MUJI</strong></span></label>
+        <div class="time-desc">睡眠噴霧 / Fragrant Olive Blend（金木犀香氛）/ 頸紋霜</div>
+      </div>
+
+      <div class="card highlight">
+        <label class="check-item" style="border:none;padding:0;margin:0 0 6px;"><input type="checkbox" data-key="b4"><span class="check-text"><strong>LV 短夾（＊記得詢問燙印服務＊）</strong></span></label>
+        <div class="time-desc">
+          型號：M62361 ポルトモネ･ロザリ（Rosalie 零錢包）<br>
+          顏色：ローズ・バレリーヌ（Rose Ballerine 芭蕾粉）｜定價：<strong>¥58,300</strong>
+          <div>
+            <a class="link-btn" href="https://jp.louisvuitton.com/jpn-jp/products/rosalie-coin-purse-monogram-013220/M62361" target="_blank">🔗 LV 日本官網 M62361（老花款）</a>
+            <a class="link-btn" href="https://jp.louisvuitton.com/jpn-jp/products/rosalie-coin-purse-monogram-empreinte-nvprod3760009v/M81455" target="_blank">🔗 LV 日本官網 M81455（壓紋款）</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="check-item" style="border:none;padding:0;margin:0 0 6px;"><input type="checkbox" data-key="b5"><span class="check-text"><strong>日本郵局限定明信片</strong></span></label>
+        <div class="time-desc">北海道地區名產明信片 / 小樽運河限定明信片</div>
+      </div>
+    </section>
+
+    <!-- ==================== 機場攻略 ==================== -->
+    <section id="tab-airport" class="tab-panel" data-subtitle="新千歲機場採買・JCB貴賓室・退稅流程">
+      <div class="group-title">新千歲機場採買清單（虎航手提 10kg 嚴格，先托運為主）</div>
+      <div class="card">
+        <div class="time-desc" style="margin-bottom:8px;">
+          JCB 機場免稅店優惠活動（滿 5 萬送 2 千等資訊）
+          <div><a class="link-btn" href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/" target="_blank">🔗 新千歲機場官網交通與樓層</a></div>
+        </div>
+        <label class="check-item"><input type="checkbox" data-key="a1"><span class="check-text">白色戀人</span></label>
+        <label class="check-item"><input type="checkbox" data-key="a2"><span class="check-text">ROYCE'：生巧克力、巧克力洋芋片、抹茶棒、開心果巧克力棒</span></label>
+        <label class="check-item"><input type="checkbox" data-key="a3"><span class="check-text">六花亭：酒糖、萊姆葡萄餅乾、草莓巧克力</span></label>
+        <label class="check-item"><input type="checkbox" data-key="a4"><span class="check-text">LeTAO：紅茶巧克力餅乾、雙層起士蛋糕</span></label>
+        <label class="check-item"><input type="checkbox" data-key="a5"><span class="check-text">札幌農學校：餅乾、牛奶起司蛋糕</span></label>
+        <label class="check-item"><input type="checkbox" data-key="a6"><span class="check-text">薯條三兄弟</span></label>
+        <label class="check-item"><input type="checkbox" data-key="a7"><span class="check-text">二樓的酸梅！</span></label>
+      </div>
+
+      <div class="group-title">機場 JCB 貴賓室（國內線區域）</div>
+      <div class="card">
+        <div class="time-place">看飛機起降請選 3 樓「Super Lounge」</div>
+        <ul class="clean-list">
+          <li><strong>必備證件</strong>：入場時須出示本人持有的 <strong>JCB 實體晶緻卡</strong>及<strong>當日同名登機證</strong>（無實體卡無法使用）。</li>
+          <li><strong>國際線動線提醒</strong>：兩間貴賓室皆位於<strong>國內線航廈安檢前</strong>。建議先至國際線報到並託運行李後，再步行至國內線 3 樓或 4 樓使用貴賓室，並預留充足時間返回國際線過安檢與證照查驗。</li>
+        </ul>
+      </div>
+
+      <div class="group-title">‼️ 新千歲機場退稅流程（托運行李之前！）</div>
+      <div class="card warn">
+        <div class="time-place">退稅條件：未稅 5,000 日圓以上</div>
+        <ul class="clean-list">
+          <li><strong>最新規定</strong>：取消「一般物品」與「消耗品」分類，也取消消耗品特殊密封袋與每日 50 萬日圓上限。但消耗品仍須完整帶出境，境內開封會失去退稅資格。</li>
+          <li><strong>步驟 1（店內結帳）</strong>：出示護照或免稅 QR Code，以含稅價結帳並保留收據與商品。</li>
+          <li><strong>步驟 2（線上登錄退款資料）</strong>：依店家或收據上的 QR Code / APP（Global Blue、J-TaxRefund、PIE VAT、JPrefund 等）登錄護照與退款方式。多間店家購物需分別登錄。</li>
+          <li><strong>步驟 3（新千歲機場海關查核 — 務必在託運行李前！）</strong>：
+            <br>・<strong>方式 A（機台）</strong>：前往國際線航廈 3 樓海關確認自助終端機刷護照。
+            <br>・<strong>方式 B（手機線上）</strong>：抵達國際線出發大廳後，在安檢前連接「海關退稅專用 Wi-Fi」，登入 Visit Japan Web 完成免稅確認。
+          </li>
+          <li><strong>燈號判定</strong>：
+            <br>🟢 <strong>綠燈（不需檢查）</strong>：海關查核完成，可直接去航空公司櫃檯託運行李。
+            <br>🔴 <strong>紅燈（需要檢查）</strong>：須攜帶所有免稅商品至海關查驗區接受人員檢查。
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部固定橫向滑動選項導覽列 -->
+  <nav class="bottom-nav-wrap" aria-label="主要章節切換">
+    <div class="bottom-nav" id="bottomNav">
+      <button class="nav-btn active" data-target="tab-d1"><span class="nav-icon">🛫</span><span>12/14</span></button>
+      <button class="nav-btn" data-target="tab-d2"><span class="nav-icon">❄️</span><span>12/15</span></button>
+      <button class="nav-btn" data-target="tab-d3"><span class="nav-icon">🏔️</span><span>12/16</span></button>
+      <button class="nav-btn" data-target="tab-d4"><span class="nav-icon">🦀</span><span>12/17</span></button>
+      <button class="nav-btn" data-target="tab-d5"><span class="nav-icon">🛬</span><span>12/18</span></button>
+      <button class="nav-btn" data-target="tab-flight"><span class="nav-icon">🏨</span><span>機酒</span></button>
+      <button class="nav-btn" data-target="tab-ins"><span class="nav-icon">🛡️</span><span>保險</span></button>
+      <button class="nav-btn" data-target="tab-links"><span class="nav-icon">🔗</span><span>資訊</span></button>
+      <button class="nav-btn" data-target="tab-card"><span class="nav-icon">💳</span><span>刷卡</span></button>
+      <button class="nav-btn" data-target="tab-pack"><span class="nav-icon">🧳</span><span>行李</span></button>
+      <button class="nav-btn" data-target="tab-shop"><span class="nav-icon">🛍️</span><span>購物</span></button>
+      <button class="nav-btn" data-target="tab-airport"><span class="nav-icon">✈️</span><span>機場</span></button>
+    </div>
+  </nav>
 
   <script>
-    const STORAGE_KEY = "hokkaido_lavender_2026_checks_v1";
-    let checkedMap = {};
-    try {
-      checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    } catch (e) {
-      checkedMap = {};
-    }
+    // 分頁切換邏輯
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    const subtitleEl = document.getElementById('headerSubtitle');
 
-    const DAYS_DATA = {
-      "12/14": {
-        title: "12/14 (一) 高雄出發 → 新千歲 → 札幌入住",
-        route: "小港 → 新千歲 → 狸小路",
-        summary: "搭乘虎航 IT260（08:15 起飛／12:55 抵達），前往薄野／狸小路 Hotel Plus Hostel SAPPORO 入住，視體力決定隔日小樽或藻岩山安排。",
-        timeline: [
-          { time: "02:30", cat: "出發", title: "家裡出發（計程車）", desc: "前往臺南轉運站 公園側站牌。" },
-          { time: "03:10", cat: "接駁", title: "111 接駁車（已訂 QRcode / KLOOK）", desc: "約 05:00 抵達小港機場，05:15 櫃檯報到。" },
-          { time: "08:15 / 12:55", cat: "航班", title: "虎航 IT260（高雄 → 新千歲）", desc: "含餐、含稅、20kg 託運 + 10kg 手提。抵達後可逛國內線或搭 JR 快速 Airport／機場聯絡巴士。" },
-          { time: "15:00–00:00", cat: "住宿", title: "HOTEL PLUS HOSTEL SAPPORO 入住", desc: "地址：5-32 Tanukikoji 5-chome arcade, Chuo-ku Minami 3-jo Nishi（確認碼 5548676435）。" },
-          { time: "16:00 起", cat: "市區", title: "札幌工廠＆狸小路周邊", desc: "札幌工廠 10:00–20:00（燈光秀 16:00 起每整點約 5 分鐘）；狸小路周邊可逛吉卜力、無印、慕尼黑聖誕市集、Loft、業務超市、My Basket、唐吉訶德（24hr）。" }
-        ],
-        shops: [
-          { id: "d14-1", name: "札幌工廠（Sapporo Factory）", hours: "10:00–20:00", items: "16:00 起每小時整點音樂燈光秀（約 5 分鐘）" },
-          { id: "d14-2", name: "慕尼黑聖誕市集", hours: "11:00–21:00", items: "冬季聖誕市集逛逛與熱飲" },
-          { id: "d14-3", name: "唐吉訶德 / 業務超市 / My Basket", hours: "24hr / 09:00–22:00 / 07:00–23:00", items: "補給飲料、點心與超商/超市小物" }
-        ]
-      },
-      "12/15": {
-        title: "12/15 (二) 小樽漫遊 → 白色戀人公園 → 藻岩山夜景",
-        route: "大通 → 小樽 → 白色戀人 → 藻岩山 → 狸小路",
-        summary: "上午搭 JR 函館本線往小樽（建議坐行進方向右側看海），中午轉往白色戀人公園，下午上藻岩山領票並於 17:00 在 THE JEWELS 無邊景觀桌用餐看夜景。",
-        timeline: [
-          {
-            time: "07:43",
-            cat: "交通出發",
-            title: "飯店出發 → 步行 7 分至大通站 2 號月台",
-            desc: "07:50 搭地鐵南北線普通（往麻生）至札幌站；07:59 於札幌站 3 號月台搭 JR 函館本線普通（往小樽），刷 Suica 免買票。去程請選行進方向「右側」座位看海。"
-          },
-          {
-            time: "08:47",
-            cat: "抵達小樽",
-            title: "抵達小樽站（預計停留約 2.5 小時）",
-            desc: "依序安排郵局、史努比茶屋與 10:00 開門的伴手禮店鋪，整點可留意蒸汽鐘報時。"
-          },
-          {
-            time: "09:00",
-            cat: "小樽店鋪",
-            title: "郵局（限定小樽明信片）",
-            desc: "挑選北海道地區名產明信片或小樽運河限定明信片。"
-          },
-          {
-            time: "09:30",
-            cat: "小樽店鋪",
-            title: "史努比茶屋（SNOOPY 茶屋）",
-            desc: "小樽主題茶屋與周邊選購。"
-          },
-          {
-            time: "10:00",
-            cat: "小樽店鋪",
-            title: "いか太郎本舗 / 北菓樓 / 六花亭 / ROYCE",
-            desc: "10:00 同步營業時段：いか太郎本舗（魷魚）、北菓樓泡芙（夢不思議泡芙）、六花亭、ROYCE。"
-          },
-          {
-            time: "11:03 / 11:20 / 11:56",
-            cat: "轉往白色戀人",
-            title: "南小樽站出發（免回頭）→ 轉公車往白色戀人公園",
-            desc: "搭快速機場自由席（避開 4 號車 u-seat 指定席即可），再轉公車前往白色戀人公園（公車參考時段 11:50 / 12:17 / 12:38）。"
-          },
-          {
-            time: "12:38 左右",
-            cat: "景點停留 1.5hr",
-            title: "白色戀人公園",
-            desc: "戶外庭園、伴手禮商店與餐飲休息區屬免費區；免買門票即可製作個人圖案鐵盒。",
-            callout: { type: "info", text: "離園／往藻岩山參考：出發時段 13:37 / 14:40，抵達藻岩山一帶參考 14:23 / 15:23。" }
-          },
-          {
-            time: "15:00 左右",
-            cat: "纜車領票",
-            title: "藻岩山纜車山麓站 4 樓領取乘車券",
-            desc: "餐廳贈送之纜車與小型登山纜車來回乘車券於山麓站 4 樓售票處交付；15:00 左右可先搭纜車上山，請於搭乘前 15 分鐘至 4 樓出示預約畫面／二維碼兌換紙質車票（12–3 月索道 11:00–22:00，末班北行 21:30；迷你纜車 11:10–21:50，末班 21:40）。16:00 留意日落時間。"
-          },
-          {
-            time: "17:00",
-            cat: "景觀餐廳",
-            title: "藻岩山 THE JEWELS 晚餐（已預約）",
-            desc: "確認號碼：2YYQ3G｜座位類別：無邊景觀桌（【Éclat】Infinity Table，1 人 ¥8,030 到店結帳）。",
-            callout: { type: "ok", text: "預約資訊：2026/12/15 17:00 THE JEWELS（札幌市南區北之澤 1956 藻岩山山頂）。若遇天候不佳纜車停駛，餐廳將聯繫通知。" }
-          },
-          {
-            time: "19:00–20:00",
-            cat: "夜景＆回市區",
-            title: "欣賞夜景 → 20:00 下山返回狸小路",
-            desc: "下山約半小時；山麓站門口有免費接駁巴士（約 15 分鐘一班，車程約 2 分鐘，整點後 10/25/40/55 分）接駁至札幌市電「ロープウェイ入口」站，搭外環線 28 分（10 站）至 Tanuki koji Station（SC24）。睡前依天氣決定隔天是否前往二世谷。"
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+
+        navBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        panels.forEach(p => {
+          if (p.id === targetId) {
+            p.classList.add('active');
+            subtitleEl.textContent = p.getAttribute('data-subtitle') || '';
+          } else {
+            p.classList.remove('active');
           }
-        ],
-        shops: [
-          { id: "d15-s1", name: "小樽郵局", hours: "晨間前往（約 09:00）", items: "北海道地區名產明信片、小樽運河限定明信片" },
-          { id: "d15-s2", name: "史努比茶屋 小樽店", hours: "09:30 起", items: "特色茶點與小樽限定周邊" },
-          { id: "d15-s3", name: "いか太郎本舗", hours: "10:00 起", items: "魷魚乾貨與海味零嘴" },
-          { id: "d15-s4", name: "北菓樓 小樽館", hours: "10:00 起", items: "夢不思議泡芙、妖精之森年輪蛋糕等" },
-          { id: "d15-s5", name: "六花亭 小樽店", hours: "10:00 起", items: "草莓巧克力、紅豆抹茶馬卡龍、冰淇淋葡萄乾餅乾" },
-          { id: "d15-s6", name: "ROYCE' 小樽店", hours: "10:00 起", items: "生巧克力、巧克力洋芋片、抹茶棒／開心果巧克力棒" },
-          { id: "d15-s7", name: "白色戀人公園 伴手禮店", hours: "園區開放時段", items: "白色戀人甜品、免門票製作個人圖案鐵盒" },
-          { id: "d15-s8", name: "狸小路周邊（吉卜力/無印/Loft/唐吉訶德）", hours: "10:00–20:00 / 21:00 / 24hr", items: "晚間返回市區後補齊購物或超商宵夜" }
-        ]
-      },
-      "12/16": {
-        title: "12/16 (三) 二世谷（俱知安／比羅夫）＆ 札幌宵夜",
-        route: "薄野／大通 → 札幌 → 小樽 → 俱知安 → Hirafu → 札幌",
-        summary: "視天氣與能見度決定是否前往。建議先在札幌站買好往返俱知安的紙本乘車券；上午搭 JR 轉 Niseko Bus 上比羅夫，體驗觀光纜車與 NEST813，傍晚搭火車回札幌吃拉麵或逛狸小路。",
-        timeline: [
-          {
-            time: "購票提醒",
-            cat: "行前／車站",
-            title: "購買「札幌－俱知安」往返紙本乘車券",
-            desc: "在出發車站綠色窗口或指定席售票機刷卡購買基本乘車券（當日皆可），建議一併買好回程（俱知安 → 札幌）紙本票，避免俱知安站綠色窗口傍晚打烊（約 18:00–19:00）或排隊只能付現。",
-            callout: { type: "warn", text: "Niseko Bus 俱知安線已支援 Visa / Mastercard / JCB 信用卡感應上下車；回程公車與 JR 班次請務必留足轉乘緩衝。" }
-          },
-          {
-            time: "06:34 / 06:35",
-            cat: "早班出發",
-            title: "飯店出發 → 搭地鐵南北線至札幌站",
-            desc: "路線 A：06:34 飯店出發步行 343m 至薄野(2號口) 06:41 → 06:44 搭南北線往麻生至札幌 06:48 → 步行 344m 至西大街南口 06:53。路線 B：06:35 飯店出發至大通(10號口) 06:43 → 06:46 搭南北線至札幌 06:48 → 06:53 到達。"
-          },
-          {
-            time: "07:14",
-            cat: "JR 函館本線",
-            title: "札幌站 4 號月台出發 → 08:01 抵達小樽",
-            desc: "搭乘 JR 函館本線（小樽-旭川）往小樽（47 分 / 14 站 / 車站 ID：01）。於小樽站內換月台不出站（已先買好票）。"
-          },
-          {
-            time: "08:06 / 09:36",
-            cat: "JR 往俱知安",
-            title: "小樽出發 → 09:23 / 10:52 抵達俱知安",
-            desc: "搭乘 JR 函館本線（長萬部-小樽）往俱知安（約 1 小時 17 分 / 8 站 / 車站 ID：S15），留意往俱知安／長萬部方向指標。"
-          },
-          {
-            time: "09:55 / 11:30",
-            cat: "Niseko Bus",
-            title: "俱知安站前出發 → 10:19 / 11:54 抵達 Hirafu 十字街",
-            desc: "搭乘 Niseko Bus 俱知安線往 Hilton / Hirafu Area（另可參考行事曆路線：JR Kutchan Eki 至 Izumikyo 09:55–10:13，步行至 AFURI 雪ニセコ）。"
-          },
-          {
-            time: "上午～下午",
-            cat: "二世谷體驗",
-            title: "新雪谷格蘭比羅夫滑雪場（Grand HIRAFU）＆ 餐飲",
-            desc: "不滑雪可於當日現場櫃檯購買 Ace Gondola 觀光來回票（成人 ¥4,600），搭 Sightseeing Gondola 上半山腰看雪道與羊蹄山（12/14–18 營運時間 08:30–18:45，最後下山 19:00）。",
-            callout: { type: "info", text: "周邊與山頂餐飲：AFURI 雪ニセコ（09:00–22:30）、% ARABICA Niseko hirafu188（08:30–16:00）、NEST813 山頂站觀景餐廳（海拔 813m，09:00–16:00）。" }
-          },
-          {
-            time: "10:20–20:15",
-            cat: "回程公車",
-            title: "二世谷中心 / Hirafu Welcome Center → 俱知安站",
-            desc: "公車發車參考：10:20(10:50)、11:30(12:00)、12:55(13:25)、15:00(15:30)、17:00(17:40)、17:30(NS/18:02)、17:45(KNB free/18:25)、18:30(KNB free/19:10)、20:15(KNB free/20:55)；另可留意行事曆 13:02–13:25、17:54–18:25、18:39–19:10 班次。"
-          },
-          {
-            time: "14:09–20:44",
-            cat: "回程 JR",
-            title: "俱知安站出發 → 經小樽返回札幌站",
-            desc: "參考班次：14:09 俱知安 → 15:26 小樽（15:33 快速機場 136 往新千歲，16:08 札幌）；16:21 俱知安 → 17:36 小樽（18:00 快速機場 160，18:35 札幌）；17:44 俱知安 → 19:02 小樽（19:07 普通往江別，19:58 札幌）；18:32 俱知安 → 19:49 小樽（19:56 普通往新千歲，20:41 札幌）；19:28 俱知安 → 20:44 小樽（20:57 普通往江別，21:44 札幌）。"
-          },
-          {
-            time: "20:30 / 21:00",
-            cat: "札幌晚餐",
-            title: "札幌站往一幻總本店（21:00）＆ 狸小路",
-            desc: "晚上可前往一幻總本店（11:00–03:00）或信玄拉麵、串鳥、鳥貴族、磯丸海產，並巡逛狸小路店鋪；睡前確認週五往機場交通。"
-          }
-        ],
-        shops: [
-          { id: "d16-s1", name: "AFURI 雪ニセコ", hours: "09:00–22:30", items: "柚子拉麵等暖身餐食" },
-          { id: "d16-s2", name: "% ARABICA Niseko hirafu188", hours: "08:30–16:00", items: "咖啡與熱飲外帶" },
-          { id: "d16-s3", name: "NEST813（比羅夫山頂站觀景餐廳）", hours: "09:00–16:00", items: "海拔 813m 全景落地窗賞羊蹄山、熱飲或輕食" },
-          { id: "d16-s4", name: "一幻總本店 / 信玄拉麵 / 串鳥 / 鳥貴族", hours: "一幻 11:00–03:00 / 信玄 11:00–01:00", items: "返回札幌後的晚餐／宵夜選擇" },
-          { id: "d16-s5", name: "狸小路商店街", hours: "各店 07:00–24hr 不等", items: "無印、Loft、業務超市、My Basket、唐吉訶德" }
-        ]
-      },
-      "12/17": {
-        title: "12/17 (四) 札幌中央批發市場 → 北海道大學 → 札幌市區採買",
-        route: "中央批發市場 → 北海道大學 → 札幌站／東急／狸小路",
-        summary: "一早前往札幌市中央批發市場與北海道大學散步，白天集中逛札幌車站周邊、東急百貨與各大品牌店（Shiro、星巴克、無印、郵局等），晚上享受美食並確認隔天往機場路線。",
-        timeline: [
-          {
-            time: "07:34",
-            cat: "晨間出發",
-            title: "上午出發前往札幌市中央批發市場",
-            desc: "清晨出發探索市場與周邊海鮮／在地氛圍。"
-          },
-          {
-            time: "08:37",
-            cat: "市場行程",
-            title: "抵達札幌市中央批發市場",
-            desc: "逛市場與早餐／海產散策（若前往村上海膽請留意未預約或取消費規定，可參考 Tabelog 資訊）。"
-          },
-          {
-            time: "09:25",
-            cat: "移動衔接",
-            title: "09:25 銜接移動 → 10:20 前往北海道大學",
-            desc: "上午安排前往北海道大學校園散步與拍照。"
-          },
-          {
-            time: "10:20 起",
-            cat: "校園散策",
-            title: "北海道大學＆道廳周邊",
-            desc: "冬日校園與道廳一帶散步，隨後銜接 10:00 起陸續營業的札幌車站與市區百貨／品牌店。"
-          },
-          {
-            time: "白天時段",
-            cat: "品牌＆百貨採買",
-            title: "札幌站內／東急百貨／市區品牌店巡禮",
-            desc: "涵蓋北菓樓 札幌本館（10:00–18:00，週二公休）、六花亭 札幌本店（10:00–17:30）、UNIQLO 札幌東急百貨店（10:00–20:00）、札幌郵局（07:00–21:00），以及 Shiro、SNOOPY TOWN Shop、Disney Store、Pokémon Center、3COINS、NATURAL KITCHEN &、星巴克（07:00–23:00）。"
-          },
-          {
-            time: "晚餐＆睡前",
-            cat: "晚餐＆確認交通",
-            title: "晚餐（一幻／信玄／壽司／串鳥／鳥貴族）＆ 確認隔天去機場交通",
-            desc: "晚餐可選一幻總本店（11:00–03:00）、信玄拉麵（11:00–01:00）、根室花丸／Toriton 壽司、磯丸海產、串鳥（16:30–23:30）、鳥貴族（17:00–00:00）。睡前確認 12/18 往新千歲機場班次（06:47 出發搭快速機場 22 號 07:07→07:47；另備註末班 22:25 札幌站 6 號月台→23:12 新千歲）。"
-          }
-        ],
-        shops: [
-          { id: "d17-s1", name: "北菓樓 札幌本館", hours: "10:00–18:00（週二公休）", items: "泡芙與北海道甜點伴手禮" },
-          { id: "d17-s2", name: "六花亭 札幌本店", hours: "10:00–17:30", items: "草莓巧克力、紅豆抹茶馬卡龍、冰淇淋葡萄乾餅乾" },
-          { id: "d17-s3", name: "UNIQLO 札幌東急百貨店", hours: "10:00–20:00", items: "保暖衣物或旅途替換單品" },
-          { id: "d17-s4", name: "札幌郵局", hours: "07:00–21:00", items: "北海道地區名產明信片寄出或蒐集" },
-          { id: "d17-s5", name: "Shiro 香氛", hours: "依商場營業時間（多為 10:00–20:00）", items: "可至詢問處拿護照申請滿 2,000 抵 100 日圓（10 張抵扣券）" },
-          { id: "d17-s6", name: "SNOOPY TOWN Shop / Disney Store / Pokémon Center", hours: "札幌站內多為 10:00–20:00", items: "角色周邊與限定商品" },
-          { id: "d17-s7", name: "3COINS / NATURAL KITCHEN &", hours: "札幌站內多為 10:00–20:00", items: "生活小物與收納雜貨" },
-          { id: "d17-s8", name: "星巴克（Starbucks）", hours: "07:00–23:00", items: "北海道杯／保溫杯（買保溫杯留意小白單免費飲料券，推薦焦糖焙茶拿鐵）" }
-        ]
-      },
-      "12/18": {
-        title: "12/18 (五) 札幌 → 新千歲機場 → 返抵高雄／台南",
-        route: "飯店 → 札幌站 → 新千歲 → 小港 → 台南",
-        summary: "06:47 飯店出發搭快速機場往新千歲，10:30 退稅機台、11:00 報到與免稅店，搭乘虎航 IT261（13:55 起飛／18:05 抵達高雄）並銜接返回台南。",
-        timeline: [
-          { time: "06:47", cat: "出發往機場", title: "飯店出發 → 06:54 大通站 2 號月台", desc: "搭南北線往麻生至札幌站 → 07:07 札幌站 6 號月台搭快速機場 22 號，07:47 抵達新千歲機場。" },
-          { time: "07:47–10:30", cat: "機場商店街", title: "抵達新千歲機場逛商店街", desc: "預留逛國內線商店時間（白色戀人、ROYCE'、六花亭、LeTAO、札幌農學校、薯條三兄弟、二樓酸梅等）。" },
-          { time: "10:30 / 11:00", cat: "退稅＆報到", title: "10:30 機場退稅機台（務必在託運行李前）→ 11:00 櫃檯報到", desc: "完成海關免稅查核後再託運行李，隨後逛免稅店並前往登機門。" },
-          { time: "13:55 / 18:05", cat: "返程航班", title: "虎航 IT261（新千歲 13:55 → 高雄小港 18:05）", desc: "抵達高雄後可依時間銜接捷運／台鐵／接駁車返回台南。" }
-        ],
-        shops: [
-          { id: "d18-1", name: "新千歲機場 國內線＆免稅店", hours: "依各櫃位營業時段", items: "ROYCE'、六花亭、LeTAO、白色戀人、薯條三兄弟、二樓酸梅" }
-        ]
+        });
+
+        // 自動將點擊的按鈕置中於底部選單並回到頂部
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // 勾選狀態自動儲存到手機瀏覽器 localStorage
+    const STORAGE_KEY = 'hokkaido_2026_checklist_v1';
+    const savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+      const key = cb.getAttribute('data-key');
+      if (key && savedState.hasOwnProperty(key)) {
+        cb.checked = savedState[key];
       }
-    };
+      cb.closest('.check-item').classList.toggle('checked', cb.checked);
 
-    let currentDay = "12/15";
-
-    function selectDay(day) {
-      currentDay = day;
-      document.querySelectorAll(".day-tab").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.day === day);
+      cb.addEventListener('change', () => {
+        cb.closest('.check-item').classList.toggle('checked', cb.checked);
+        if (key) {
+          savedState[key] = cb.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+        }
       });
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.id === "nav-" + day);
-      });
-      renderDay();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function toggleCheck(id) {
-      checkedMap[id] = !checkedMap[id];
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
-      } catch (e) {}
-      renderDay();
-    }
-
-    function renderDay() {
-      const data = DAYS_DATA[currentDay];
-      const container = document.getElementById("itinerary-view");
-
-      const timelineHtml = data.timeline
-        .map((step) => {
-          const calloutHtml = step.callout
-            ? `<div class="callout ${step.callout.type}">${step.callout.text}</div>`
-            : "";
-          return `
-            <article class="timeline-item">
-              <div class="time-row">
-                <span class="time-badge">${step.time}</span>
-                <span class="category-tag">${step.cat}</span>
-              </div>
-              <h3 class="item-title">${step.title}</h3>
-              <p class="item-desc">${step.desc}</p>
-              ${calloutHtml}
-            </article>
-          `;
-        })
-        .join("");
-
-      const shopsHtml = data.shops
-        .map((shop) => {
-          const isDone = !!checkedMap[shop.id];
-          return `
-            <div class="shop-card ${isDone ? "done" : ""}">
-              <input
-                type="checkbox"
-                class="check-box"
-                ${isDone ? "checked" : ""}
-                onchange="toggleCheck('${shop.id}')"
-                aria-label="${shop.name}"
-              />
-              <div class="shop-body">
-                <div class="shop-header">
-                  <span class="shop-name">${shop.name}</span>
-                  <span class="shop-hours">${shop.hours}</span>
-                </div>
-                <p class="shop-items">${shop.items}</p>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      container.innerHTML = `
-        <section class="day-summary">
-          <div class="day-summary-top">
-            <h2 class="day-heading">${data.title}</h2>
-            <span class="route-pill">${data.route}</span>
-          </div>
-          <p class="day-note">${data.summary}</p>
-        </section>
-
-        <div class="section-title">
-          <span>🕒 逐時行程與交通拆解</span>
-          <small>按時間順序排列</small>
-        </div>
-        ${timelineHtml}
-
-        <div class="section-title">
-          <span>🛍️ 店鋪＆景點清單（可勾選）</span>
-          <small>自動儲存於本機</small>
-        </div>
-        ${shopsHtml}
-      `;
-    }
-
-    renderDay();
+    });
   </script>
 </body>
 </html>
