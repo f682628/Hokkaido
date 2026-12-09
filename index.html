@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-   <link rel="apple-touch-icon" href="icon.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2026 北海道 5 日行前＆行程手冊</title>
@@ -20,9 +19,6 @@
       --text-muted: #8E83A3;
       --border-soft: #E9E2F5;
       --shadow-card: 0 4px 14px rgba(115, 83, 186, 0.07);
-      --accent-pink: #D96B98;
-      --accent-mint: #3B9B7E;
-      --accent-amber: #C97A2B;
     }
 
     * {
@@ -86,12 +82,7 @@
     }
 
     .tab-panel {
-      display: none;
       animation: fadeIn 0.18s ease-out;
-    }
-
-    .tab-panel.active {
-      display: block;
     }
 
     @keyframes fadeIn {
@@ -159,6 +150,15 @@
       background: #FCFAFF;
     }
 
+    .time-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
     .time-badge {
       display: inline-block;
       font-size: 13px;
@@ -167,7 +167,24 @@
       background: var(--lav-100);
       padding: 2px 9px;
       border-radius: 6px;
-      margin-bottom: 5px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      background: #EFE9FC;
+      color: var(--lav-800);
+      border: 1px solid var(--lav-200);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .map-btn:active {
+      background: var(--lav-200);
     }
 
     .time-place {
@@ -281,28 +298,6 @@
       color: var(--text-main);
     }
 
-    /* 標籤與重點文字 */
-    .tag {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: var(--lav-100);
-      color: var(--lav-800);
-      margin-right: 4px;
-    }
-
-    .tag.pink {
-      background: #FCE8F0;
-      color: #A83866;
-    }
-
-    .tag.mint {
-      background: #E4F5EF;
-      color: #246E57;
-    }
-
     .info-row {
       display: flex;
       justify-content: space-between;
@@ -405,7 +400,7 @@
 
   <header class="app-header">
     <div class="app-header-top">
-      <h1 class="app-title">北海道 5 日行前＆行程表</h1>
+      <h1 class="app-title">北海道 5 日行前＆行程手冊</h1>
       <span class="app-badge">12/14 – 12/18</span>
     </div>
     <div class="section-subtitle" id="headerSubtitle">12/14 (一) 出發日・札幌市區＆狸小路</div>
@@ -414,17 +409,17 @@
   <main class="container">
 
     <!-- ==================== 12/14 (一) ==================== -->
-    <section id="tab-d1" class="tab-panel active" data-subtitle="12/14 (一) 出發日・札幌市區＆狸小路">
+    <section id="tab-d1" class="tab-panel" data-subtitle="12/14 (一) 出發日・札幌市區＆狸小路">
       <div class="group-title">出發與航班交通</div>
 
       <div class="time-card">
-        <span class="time-badge">02:30</span>
+        <div class="time-top-row"><span class="time-badge">02:30</span></div>
         <div class="time-place">家裡出發</div>
         <div class="time-desc">交通：計程車</div>
       </div>
 
       <div class="time-card">
-        <span class="time-badge">03:10</span>
+        <div class="time-top-row"><span class="time-badge">03:10</span></div>
         <div class="time-place">臺南轉運站 公園側站牌</div>
         <div class="time-desc">
           搭乘 111 接駁車（已訂 QRcode / KLOOK）
@@ -433,30 +428,30 @@
       </div>
 
       <div class="time-card">
-        <span class="time-badge">05:00</span>
-        <div class="time-place">到達高雄小港機場</div>
+        <div class="time-top-row"><span class="time-badge">05:00</span></div>
+        <div class="time-place">到達小港機場</div>
       </div>
 
       <div class="time-card">
-        <span class="time-badge">05:15</span>
+        <div class="time-top-row"><span class="time-badge">05:15</span></div>
         <div class="time-place">機場櫃檯報到</div>
         <div class="time-desc">一般報到櫃檯於起飛前 2.5 小時開始受理，起飛前 45 分鐘截止。</div>
       </div>
 
       <div class="time-card highlight">
-        <span class="time-badge">08:15</span>
+        <div class="time-top-row"><span class="time-badge">08:15</span></div>
         <div class="time-place">高雄小港機場 起飛</div>
         <div class="time-desc">搭乘台灣虎航 IT260（08:15 起飛）</div>
       </div>
 
       <div class="time-card highlight">
-        <span class="time-badge">12:55</span>
+        <div class="time-top-row"><span class="time-badge">12:55</span></div>
         <div class="time-place">抵達新千歲機場</div>
         <div class="time-desc">搭乘台灣虎航 IT260（12:55 抵達新千歲機場）</div>
       </div>
 
       <div class="time-card">
-        <span class="time-badge">抵達後</span>
+        <div class="time-top-row"><span class="time-badge">抵達後</span></div>
         <div class="time-place">逛國內線</div>
         <div class="time-desc">＊去國內線搭交通車比較有位置</div>
       </div>
@@ -492,13 +487,13 @@
       <div class="group-title">下午＆晚上行程</div>
 
       <div class="time-card">
-        <span class="time-badge">15:00～00:00 入住</span>
+        <div class="time-top-row"><span class="time-badge">15:00～00:00 入住</span></div>
         <div class="time-place">HOTEL PLUS HOSTEL SAPPORO</div>
         <div class="time-desc">辦理入住、放行李（地址：北海道札幌市中央区南3条西5丁目32 狸小路5丁目）</div>
       </div>
 
       <div class="time-card">
-        <span class="time-badge">16:00</span>
+        <div class="time-top-row"><span class="time-badge">16:00</span></div>
         <div class="time-place">札幌工廠（Sapporo Factory）</div>
         <div class="time-desc">營業時間 10:00–20:00｜音樂燈光秀：16:00 起每小時整點開始，每次約 5 分鐘。</div>
       </div>
@@ -514,7 +509,7 @@
       <div class="shop-card"><div class="shop-name">唐吉訶德</div><span class="shop-hours">24 小時</span></div>
 
       <div class="time-card warn">
-        <span class="time-badge">睡前</span>
+        <div class="time-top-row"><span class="time-badge">睡前</span></div>
         <div class="time-place">決定隔天（12/15）要不要去小樽 / 藻岩山</div>
       </div>
     </section>
@@ -524,19 +519,22 @@
       <div class="group-title">上午：前往小樽（刷 Suica 免買票）</div>
 
       <div class="time-card">
-        <span class="time-badge">07:43</span>
+        <div class="time-top-row">
+          <span class="time-badge">07:43</span>
+          <a class="map-btn" href="https://maps.app.goo.gl/T1BGaNG7GU2FvY6r8" target="_blank">📍 07:43 地圖</a>
+        </div>
         <div class="time-place">飯店出發</div>
         <div class="time-desc">步行 7 分鐘到大通站 2 號月台</div>
       </div>
 
       <div class="time-card">
-        <span class="time-badge">07:50</span>
+        <div class="time-top-row"><span class="time-badge">07:50</span></div>
         <div class="time-place">大通站 2 號月台出發</div>
         <div class="time-desc">搭地下鐵「南北線 普通」往麻生方向 → 到札幌車站</div>
       </div>
 
       <div class="time-card">
-        <span class="time-badge">07:59</span>
+        <div class="time-top-row"><span class="time-badge">07:59</span></div>
         <div class="time-place">札幌車站 3 號月台出發</div>
         <div class="time-desc">
           搭「JR 函館本線 普通」往小樽
@@ -547,7 +545,7 @@
       </div>
 
       <div class="time-card highlight">
-        <span class="time-badge">08:47</span>
+        <div class="time-top-row"><span class="time-badge">08:47</span></div>
         <div class="time-place">到達小樽（停留 2.5 小時）</div>
       </div>
 
@@ -568,17 +566,26 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">班次 1️⃣｜11:03 出發 → 11:50 抵達</span>
+        <div class="time-top-row">
+          <span class="time-badge">班次 1｜11:03 出發 → 11:50 抵達</span>
+          <a class="map-btn" href="https://maps.app.goo.gl/Ua2DmBzDE4biG5C3A" target="_blank">📍 11:03 地圖</a>
+        </div>
         <div class="time-place">11:03 南小樽站出發 → 11:50 到白色戀人公園</div>
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">班次 2️⃣｜11:20 出發 → 12:17 抵達</span>
+        <div class="time-top-row">
+          <span class="time-badge">班次 2｜11:20 出發 → 12:17 抵達</span>
+          <a class="map-btn" href="https://maps.app.goo.gl/L3e5uzWeiMioX1gP6" target="_blank">📍 11:20 地圖</a>
+        </div>
         <div class="time-place">11:20 南小樽站出發 → 12:17 到白色戀人公園</div>
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">班次 3️⃣｜11:56 出發 → 12:38 抵達</span>
+        <div class="time-top-row">
+          <span class="time-badge">班次 3｜11:56 出發 → 12:38 抵達</span>
+          <a class="map-btn" href="https://maps.app.goo.gl/JaRJS4sz9RQj2biv5" target="_blank">📍 11:56 地圖</a>
+        </div>
         <div class="time-place">11:56 南小樽站出發 → 12:38 到白色戀人公園</div>
       </div>
 
@@ -596,12 +603,18 @@
       <div class="group-title">下午＆晚上：前往藻岩山看日落與夜景（2 班次選項）</div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">班次 1️⃣｜13:37 出發 → 14:23 抵達</span>
+        <div class="time-top-row">
+          <span class="time-badge">班次 1｜13:37 出發 → 14:23 抵達</span>
+          <a class="map-btn" href="https://maps.app.goo.gl/QqDzjU4fP7hx1Kca8" target="_blank">📍 13:37 地圖</a>
+        </div>
         <div class="time-place">13:37 白色戀人公園出發 → 14:23 到藻岩山</div>
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">班次 2️⃣｜14:40 出發 → 15:23 抵達</span>
+        <div class="time-top-row">
+          <span class="time-badge">班次 2｜14:40 出發 → 15:23 抵達</span>
+          <a class="map-btn" href="https://maps.app.goo.gl/HTnyojNNzJbwimYJA" target="_blank">📍 14:40 地圖</a>
+        </div>
         <div class="time-place">14:40 白色戀人公園出發 → 15:23 到藻岩山</div>
       </div>
 
@@ -618,7 +631,7 @@
       </div>
 
       <div class="time-card highlight">
-        <span class="time-badge">17:00</span>
+        <div class="time-top-row"><span class="time-badge">17:00</span></div>
         <div class="time-place">藻岩山 THE JEWELS 晚餐（已預約）</div>
         <div class="time-desc">
           確認號碼：<strong>2YYQ3G</strong>｜座位類別：<strong>無邊景觀桌</strong>
@@ -626,7 +639,7 @@
       </div>
 
       <div class="time-card">
-        <span class="time-badge">19:00</span>
+        <div class="time-top-row"><span class="time-badge">19:00</span></div>
         <div class="time-place">欣賞夜景（下山預估半小時）</div>
         <div class="time-desc">
           冬季營業時間（12 月～3 月）：
@@ -638,7 +651,7 @@
       </div>
 
       <div class="time-card">
-        <span class="time-badge">20:00</span>
+        <div class="time-top-row"><span class="time-badge">20:00</span></div>
         <div class="time-place">下山返回市區（狸小路）</div>
         <div class="time-desc">
           <ul>
@@ -659,7 +672,7 @@
       <div class="shop-card"><div class="shop-name">唐吉訶德</div><span class="shop-hours">24 小時</span></div>
 
       <div class="time-card warn">
-        <span class="time-badge">睡前</span>
+        <div class="time-top-row"><span class="time-badge">睡前</span></div>
         <div class="time-place">決定隔天（12/16）要不要去二世谷</div>
         <div class="time-desc">視天氣與能見度決定是否前往二世谷。</div>
       </div>
@@ -681,7 +694,7 @@
       <div class="group-title">早上出發路線（2 種地鐵轉乘選擇）</div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">路線 A｜06:34 薄野站出發 → 06:53 到 JR 札幌站</span>
+        <div class="time-top-row"><span class="time-badge">路線 A｜06:34 薄野站出發 → 06:53 到 JR 札幌站</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>06:34</strong> 飯店出發，步行 343m 到薄野站（2 號口）</li>
@@ -694,7 +707,7 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">路線 B｜06:35 大通站出發 → 06:53 到 JR 札幌站</span>
+        <div class="time-top-row"><span class="time-badge">路線 B｜06:35 大通站出發 → 06:53 到 JR 札幌站</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>06:35</strong> 飯店出發，步行 441m 到大通站（10 號口）</li>
@@ -709,19 +722,19 @@
       <div class="group-title">去程火車與 Niseko Bus 轉乘</div>
 
       <div class="time-card">
-        <span class="time-badge">07:14 出發 → 08:01 到達小樽</span>
+        <div class="time-top-row"><span class="time-badge">07:14 出發 → 08:01 到達小樽</span></div>
         <div class="time-place">札幌車站 4 號月台 → 小樽站</div>
         <div class="time-desc">搭「JR 函館本線（小樽-旭川）」開往小樽（47 分鐘 / 14 站 / 車站 ID：01）。抵達小樽後直接換月台不出站（需先買好俱知安車票）。</div>
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">小樽→俱知安 班次 1️⃣｜08:06 出發 → 09:23 到達</span>
+        <div class="time-top-row"><span class="time-badge">小樽→俱知安 班次 1｜08:06 出發 → 09:23 到達</span></div>
         <div class="time-place">08:06 小樽出發 → 09:23 到達俱知安</div>
         <div class="time-desc">搭「JR 函館本線（長萬部-小樽）」開往俱知安（1 小時 17 分 / 8 站 / 車站 ID：S15），依循往俱知安／長萬部方向指標。</div>
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">小樽→俱知安 班次 2️⃣｜09:36 出發 → 10:52 到達</span>
+        <div class="time-top-row"><span class="time-badge">小樽→俱知安 班次 2｜09:36 出發 → 10:52 到達</span></div>
         <div class="time-place">09:36 小樽出發 → 10:52 到達俱知安</div>
         <div class="time-desc">搭「JR 函館本線（長萬部-小樽）」開往俱知安（1 小時 17 分 / 8 站）。</div>
       </div>
@@ -735,12 +748,12 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">巴士班次 1️⃣｜09:55 出發 → 10:19 到達</span>
+        <div class="time-top-row"><span class="time-badge">巴士班次 1｜09:55 出發 → 10:19 到達</span></div>
         <div class="time-place">09:55 倶知安站前 → 10:19 到達 ひらふ十字街（Hirafu 十字街）</div>
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">巴士班次 2️⃣｜11:30 出發 → 11:54 到達</span>
+        <div class="time-top-row"><span class="time-badge">巴士班次 2｜11:30 出發 → 11:54 到達</span></div>
         <div class="time-place">11:30 倶知安站前 → 11:54 到達 ひらふ十字街（Hirafu 十字街）</div>
       </div>
 
@@ -789,20 +802,20 @@
         </div>
       </div>
 
-      <div class="time-card"><span class="time-badge">公車 1️⃣</span><div class="time-place">10:20 出發 → 10:50 到達倶知安駅</div><div class="time-desc">可接 11:46 火車</div></div>
-      <div class="time-card"><span class="time-badge">公車 2️⃣</span><div class="time-place">11:30 出發 → 12:00 到達倶知安駅</div><div class="time-desc">可接 12:55 火車</div></div>
-      <div class="time-card"><span class="time-badge">公車 3️⃣</span><div class="time-place">12:55 出發 → 13:25 到達倶知安駅</div><div class="time-desc">可接 14:09 火車</div></div>
-      <div class="time-card"><span class="time-badge">公車 4️⃣</span><div class="time-place">15:00 出發 → 15:30 到達倶知安駅</div><div class="time-desc">可接 16:21 火車</div></div>
-      <div class="time-card"><span class="time-badge">公車 5️⃣</span><div class="time-place">17:00 出發 → 17:40 到達倶知安駅</div><div class="time-desc">可接 17:44 火車（僅 4 分鐘轉乘請留意）</div></div>
-      <div class="time-card"><span class="time-badge">公車 6️⃣ (NS)</span><div class="time-place">17:30 出發 → 18:02 到達倶知安駅</div><div class="time-desc">可接 18:32 火車</div></div>
-      <div class="time-card"><span class="time-badge">公車 7️⃣ (KNB 免費)</span><div class="time-place">17:45 出發 → 18:25 到達倶知安駅</div></div>
-      <div class="time-card"><span class="time-badge">公車 8️⃣ (KNB 免費)</span><div class="time-place">18:30 出發 → 19:10 到達倶知安駅</div><div class="time-desc">可接 19:28 火車</div></div>
-      <div class="time-card"><span class="time-badge">公車 9️⃣ (KNB 免費)</span><div class="time-place">20:15 出發 → 20:55 到達倶知安駅</div></div>
+      <div class="time-card"><div class="time-top-row"><span class="time-badge">公車 1</span></div><div class="time-place">10:20 出發 → 10:50 到達倶知安駅</div><div class="time-desc">可接 11:46 火車</div></div>
+      <div class="time-card"><div class="time-top-row"><span class="time-badge">公車 2</span></div><div class="time-place">11:30 出發 → 12:00 到達倶知安駅</div><div class="time-desc">可接 12:55 火車</div></div>
+      <div class="time-card"><div class="time-top-row"><span class="time-badge">公車 3</span></div><div class="time-place">12:55 出發 → 13:25 到達倶知安駅</div><div class="time-desc">可接 14:09 火車</div></div>
+      <div class="time-card"><div class="time-top-row"><span class="time-badge">公車 4</span></div><div class="time-place">15:00 出發 → 15:30 到達倶知安駅</div><div class="time-desc">可接 16:21 火車</div></div>
+      <div class="time-card"><div class="time-top-row"><span class="time-badge">公車 5</span></div><div class="time-place">17:00 出發 → 17:40 到達倶知安駅</div><div class="time-desc">可接 17:44 火車（僅 4 分鐘轉乘請留意）</div></div>
+      <div class="time-card"><div class="time-top-row"><span class="time-badge">公車 6 (NS)</span></div><div class="time-place">17:30 出發 → 18:02 到達倶知安駅</div><div class="time-desc">可接 18:32 火車</div></div>
+      <div class="time-card"><div class="time-top-row"><span class="time-badge">公車 7 (KNB 免費)</span></div><div class="time-place">17:45 出發 → 18:25 到達倶知安駅</div></div>
+      <div class="time-card"><div class="time-top-row"><span class="time-badge">公車 8 (KNB 免費)</span></div><div class="time-place">18:30 出發 → 19:10 到達倶知安駅</div><div class="time-desc">可接 19:28 火車</div></div>
+      <div class="time-card"><div class="time-top-row"><span class="time-badge">公車 9 (KNB 免費)</span></div><div class="time-place">20:15 出發 → 20:55 到達倶知安駅</div></div>
 
       <div class="group-title">回程火車（倶知安駅 → 小樽轉乘 → 札幌，5 組班次獨立條列）</div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">火車組合 1️⃣｜14:09 俱知安 → 16:08 札幌</span>
+        <div class="time-top-row"><span class="time-badge">火車組合 1｜14:09 俱知安 → 16:08 札幌</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>14:09</strong> 俱知安出發 → <strong>15:26</strong> 到小樽（JR 函館本線 往小樽）</li>
@@ -812,7 +825,7 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">火車組合 2️⃣｜16:21 俱知安 → 18:35 札幌</span>
+        <div class="time-top-row"><span class="time-badge">火車組合 2｜16:21 俱知安 → 18:35 札幌</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>16:21</strong> 俱知安出發 → <strong>17:36</strong> 到小樽（JR 函館本線 往小樽）</li>
@@ -822,7 +835,7 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">火車組合 3️⃣｜17:44 俱知安 → 19:58 札幌</span>
+        <div class="time-top-row"><span class="time-badge">火車組合 3｜17:44 俱知安 → 19:58 札幌</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>17:44</strong> 俱知安出發 → <strong>19:02</strong> 到小樽（JR 函館本線 往小樽）</li>
@@ -833,7 +846,7 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">火車組合 4️⃣｜18:32 俱知安 → 20:41 札幌</span>
+        <div class="time-top-row"><span class="time-badge">火車組合 4｜18:32 俱知安 → 20:41 札幌</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>18:32</strong> 俱知安出發 → <strong>19:49</strong> 到小樽（JR 函館本線 往小樽）</li>
@@ -843,7 +856,7 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">火車組合 5️⃣｜19:28 俱知安 → 21:44 札幌</span>
+        <div class="time-top-row"><span class="time-badge">火車組合 5｜19:28 俱知安 → 21:44 札幌</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>19:28</strong> 俱知安出發 → <strong>20:44</strong> 到小樽（JR 函館本線 往小樽）</li>
@@ -855,7 +868,10 @@
       <div class="group-title">晚上回札幌晚餐＆商店名單（獨立條列）</div>
 
       <div class="time-card">
-        <span class="time-badge">20:30 → 21:00</span>
+        <div class="time-top-row">
+          <span class="time-badge">20:30 → 21:00</span>
+          <a class="map-btn" href="https://maps.app.goo.gl/z6yL5akBhKVguPRs5" target="_blank">📍 20:30 地圖</a>
+        </div>
         <div class="time-place">札幌車站前往一幻總本店</div>
       </div>
 
@@ -878,7 +894,7 @@
       <div class="shop-card"><div class="shop-name">唐吉訶德</div><span class="shop-hours">24 小時</span></div>
 
       <div class="time-card warn">
-        <span class="time-badge">睡前</span>
+        <div class="time-top-row"><span class="time-badge">睡前</span></div>
         <div class="time-place">確認週五到機場的交通沒問題</div>
       </div>
     </section>
@@ -888,12 +904,19 @@
       <div class="group-title">上午景點與早餐</div>
 
       <div class="time-card">
-        <span class="time-badge">07:34 / 08:37</span>
+        <div class="time-top-row">
+          <span class="time-badge">07:34 / 08:37</span>
+          <a class="map-btn" href="https://maps.app.goo.gl/SnzqvjkZTmX7u2Dp6" target="_blank">📍 08:37 地圖</a>
+        </div>
         <div class="time-place">札幌市中央批發市場（場外市場）</div>
       </div>
 
       <div class="time-card">
-        <span class="time-badge">09:25 / 10:20</span>
+        <div class="time-top-row">
+          <span class="time-badge">09:25 / 10:20</span>
+          <a class="map-btn" href="https://maps.app.goo.gl/ZBGeMR4r6UkaSJgSA" target="_blank">📍 09:25 地圖</a>
+          <a class="map-btn" href="https://maps.app.goo.gl/u3L5c7cL1QZVnqCn7" target="_blank">📍 10:20 地圖</a>
+        </div>
         <div class="time-place">前往北海道大學</div>
       </div>
 
@@ -936,7 +959,7 @@
       <div class="shop-card"><div class="shop-name">鳥貴族</div><span class="shop-hours">17:00–00:00</span></div>
 
       <div class="time-card warn">
-        <span class="time-badge">睡前</span>
+        <div class="time-top-row"><span class="time-badge">睡前</span></div>
         <div class="time-place">確認隔天到機場的交通沒問題</div>
         <div class="time-desc">備註・札幌到機場末班車：22:25 札幌車站 6 號月台搭「千歲線普通」往新千歲機場 → 23:12 到達。</div>
       </div>
@@ -947,7 +970,7 @@
       <div class="group-title">上午前往新千歲機場（2 種交通選擇）</div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">選項 A（JR 電車）｜06:47 出發 → 07:47 抵達機場</span>
+        <div class="time-top-row"><span class="time-badge">選項 A（JR 電車）｜06:47 出發 → 07:47 抵達機場</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>06:47</strong> 飯店出發</li>
@@ -959,11 +982,14 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">選項 B（機場交通車）｜2 個班次</span>
+        <div class="time-top-row">
+          <span class="time-badge">選項 B（機場交通車）｜2 個班次</span>
+          <a class="map-btn" href="https://maps.app.goo.gl/AdKRDzHJc4v5ZgHW6" target="_blank">📍 06:38 地圖</a>
+        </div>
         <div class="time-desc">
           <ul>
-            <li><strong>班次 1️⃣</strong>：06:29 新千歲機場交通車出發 → 07:42 抵達機場</li>
-            <li><strong>班次 2️⃣</strong>：06:38 新千歲機場交通車出發 → 07:47 抵達機場</li>
+            <li><strong>班次 1</strong>：06:29 新千歲機場交通車出發 → 07:42 抵達機場</li>
+            <li><strong>班次 2</strong>：06:38 新千歲機場交通車出發 → 07:47 抵達機場</li>
           </ul>
         </div>
       </div>
@@ -971,24 +997,24 @@
       <div class="group-title">新千歲機場出境與航班</div>
 
       <div class="time-card">
-        <span class="time-badge">07:47</span>
+        <div class="time-top-row"><span class="time-badge">07:47</span></div>
         <div class="time-place">抵達機場 逛國內線商店街</div>
       </div>
 
       <div class="time-card warn">
-        <span class="time-badge">10:30</span>
+        <div class="time-top-row"><span class="time-badge">10:30</span></div>
         <div class="time-place">機場退稅機台（務必在託運行李之前！）</div>
         <div class="time-desc">至國際線 3 樓海關自助終端機刷護照，或連機場海關 Wi-Fi 用 Visit Japan Web 完成線上查核。</div>
       </div>
 
       <div class="time-card">
-        <span class="time-badge">11:00</span>
+        <div class="time-top-row"><span class="time-badge">11:00</span></div>
         <div class="time-place">機場櫃檯報到＆逛免稅店</div>
         <div class="time-desc">託運完行李後，可持 JCB 實體晶緻卡＋登機證去國內線 3 樓 Super Lounge 貴賓室看飛機起降（記得預留時間回國際線安檢）。</div>
       </div>
 
       <div class="time-card highlight">
-        <span class="time-badge">13:55 起飛 → 18:05 抵達</span>
+        <div class="time-top-row"><span class="time-badge">13:55 起飛 → 18:05 抵達</span></div>
         <div class="time-place">搭乘台灣虎航 IT261（新千歲 → 高雄小港）</div>
         <div class="time-desc">備註：新千歲最晚起飛極限約 19:30，超過需等到過宵禁 02:30 之後。</div>
       </div>
@@ -996,7 +1022,7 @@
       <div class="group-title">高雄小港機場 → 回台南 4 種接駁方案（獨立條列）</div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">方案 1️⃣｜21:23 出發 → 22:59 到開元（最後一班捷運＋公車到家）</span>
+        <div class="time-top-row"><span class="time-badge">方案 1｜21:23 出發 → 22:59 到開元（最後一班捷運＋公車到家）</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>21:23</strong> 高雄國際機場站 搭捷運紅線往岡山車站</li>
@@ -1010,7 +1036,7 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">方案 2️⃣｜22:30 出發 → 23:51 到台南車站（最後一班捷運＋火車）</span>
+        <div class="time-top-row"><span class="time-badge">方案 2｜22:30 出發 → 23:51 到台南車站（最後一班捷運＋火車）</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>22:30</strong> 高雄國際機場站 搭捷運紅線往岡山</li>
@@ -1022,7 +1048,7 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">方案 3️⃣｜00:00 發車 → 01:20 到香格里拉（最後一班 111 接駁車）</span>
+        <div class="time-top-row"><span class="time-badge">方案 3｜00:00 發車 → 01:20 到香格里拉（最後一班 111 接駁車）</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>00:00</strong> 111 接駁車發車</li>
@@ -1032,7 +1058,7 @@
       </div>
 
       <div class="time-card alt-option">
-        <span class="time-badge">方案 4️⃣｜隔日清晨 06:19 出發 → 07:39 到開元</span>
+        <div class="time-top-row"><span class="time-badge">方案 4｜隔日清晨 06:19 出發 → 07:39 到開元</span></div>
         <div class="time-desc">
           <ul>
             <li><strong>06:19</strong> 高雄國際機場站 搭捷運紅線往岡山車站</li>
@@ -1404,28 +1430,31 @@
   </nav>
 
   <script>
-    // 分頁切換邏輯
+    // 分頁切換邏輯（以 class 控制顯示，確保無 display:none 隱藏文字問題）
     const navBtns = document.querySelectorAll('.nav-btn');
     const panels = document.querySelectorAll('.tab-panel');
     const subtitleEl = document.getElementById('headerSubtitle');
 
+    function activateTab(targetId) {
+      navBtns.forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-target') === targetId);
+      });
+      panels.forEach(p => {
+        const isMatch = p.id === targetId;
+        p.style.display = isMatch ? 'block' : 'none';
+        if (isMatch) {
+          subtitleEl.textContent = p.getAttribute('data-subtitle') || '';
+        }
+      });
+    }
+
+    // 預設顯示第一個分頁
+    activateTab('tab-d1');
+
     navBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const targetId = btn.getAttribute('data-target');
-
-        navBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        panels.forEach(p => {
-          if (p.id === targetId) {
-            p.classList.add('active');
-            subtitleEl.textContent = p.getAttribute('data-subtitle') || '';
-          } else {
-            p.classList.remove('active');
-          }
-        });
-
-        // 自動將點擊的按鈕置中於底部選單並回到頂部
+        activateTab(targetId);
         btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
